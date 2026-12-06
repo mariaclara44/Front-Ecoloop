@@ -28,7 +28,7 @@ export function Header() {
               <b>Meu</b>
               <small>Impacto</small>
             </NavLink>
-            <NavLink to="/cadastro" className={({ isActive }) => `${styles['menu-link']} ${isActive ? styles.ativo : ''}`} onClick={() => setMenuAberto(false)}>
+            <NavLink to="/ecoponto" className={({ isActive }) => `${styles['menu-link']} ${isActive ? styles.ativo : ''}`} onClick={() => setMenuAberto(false)}>
               <b>Para</b>
               <small>Cooperativas</small>
             </NavLink>
