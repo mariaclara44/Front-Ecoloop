@@ -1,89 +1,186 @@
-/* Reset básico para tirar margens padrão do navegador */
-* {
-  margin: 0;
-  padding: 0;
+.pagina-cadastro,
+.pagina-cadastro * {
   box-sizing: border-box;
 }
 
-/* Container principal vindo do Figma */
 .pagina-cadastro {
   width: 100%;
-  min-height: 100vh;
-  background-color: #FAF8FF;
+  padding: 52px 24px 32px;
+  background: linear-gradient(135deg, #f1f7ed 0%, #f7f8f8 58%, #f4f7f8 100%);
   font-family: 'Plus Jakarta Sans', sans-serif;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+  text-align: left;
 }
 
-/* Área centralizada para não estourar os 1280px */
 .conteudo-principal {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 0 32px 60px 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+  display: grid;
+  gap: 28px;
+}
+
+.etiqueta-pagina {
+  margin: 0 0 12px;
+  color: #087443;
+  font-size: 11px;
+  font-weight: 800;
 }
 
 .secao-titulo h1 {
-  font-size: 28px;
-  font-weight: 700;
-  color: #131B2E;
-  margin-bottom: 8px;
+  margin: 0 0 9px;
+  color: #172033;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
-.secao-titulo p {
-  font-size: 16px;
-  color: #3F4942;
+.secao-titulo > p:last-child {
+  margin: 0;
+  color: #657068;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-/* Estilo base para o formulário */
+.formulario-cadastro {
+  width: 100%;
+}
+
 .card-formulario {
-  background-color: #FFFFFF;
-  padding: 32px;
-  border-radius: 16px;
-  box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.04);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  gap: 26px;
+  padding: 28px;
+  border: 1px solid #e1e9e2;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(28, 62, 42, 0.06);
 }
 
-.card-formulario h2 {
-  font-size: 20px;
-  color: #004629;
+.cabecalho-formulario {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.icone-formulario {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 8px;
+  background: #e9f5e8;
+  color: #087443;
+  font-size: 23px;
+}
+
+.cabecalho-formulario h2 {
+  margin: 0 0 4px;
+  color: #20372a;
+  font-size: 17px;
+}
+
+.cabecalho-formulario p {
+  margin: 0;
+  color: #748078;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.campos-formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .campo {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  align-content: start;
   gap: 8px;
 }
 
 .campo label {
-  font-size: 14px;
+  color: #3f4942;
+  font-size: 12px;
   font-weight: 600;
-  color: #3F4942;
 }
 
 .campo input {
-  padding: 12px 16px;
-  border: 1px solid #D9DEDB;
-  border-radius: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #d5ded7;
+  border-radius: 6px;
+  background: #fff;
+  color: #20372a;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 14px;
+  font-size: 13px;
+}
+
+.campo input::placeholder {
+  color: #98a39b;
+}
+
+.campo input:focus {
+  border-color: #087443;
+  outline: 3px solid rgba(8, 116, 67, 0.12);
+}
+
+.acoes-formulario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid #edf1ed;
+}
+
+.acoes-formulario p {
+  margin: 0;
+  color: #7a867d;
+  font-size: 11px;
 }
 
 .btn-salvar {
-  align-self: flex-start;
-  padding: 12px 24px;
-  background-color: #05603A;
-  color: #FFFFFF;
+  min-height: 44px;
+  padding: 0 17px;
   border: none;
-  border-radius: 12px;
+  border-radius: 6px;
+  background: #05603a;
+  color: #fff;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.btn-salvar span {
+  margin-left: 8px;
+}
+
+.btn-salvar:hover {
+  background: #034d2e;
+}
+
+@media (max-width: 650px) {
+  .pagina-cadastro {
+    padding: 34px 16px 28px;
+  }
+
+  .secao-titulo h1 {
+    font-size: 27px;
+  }
+
+  .card-formulario {
+    gap: 22px;
+    padding: 20px;
+  }
+
+  .campos-formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .acoes-formulario {
+    align-items: stretch;
+    flex-direction: column;
+  }
 }

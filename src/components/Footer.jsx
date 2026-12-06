@@ -1,63 +1,57 @@
-import styles from './Footer.module.css'
-
-const Icon = ({ name }) => (
-  <span className="material-symbols-outlined" aria-hidden="true">{name}</span>
-)
-
-const colunas = [
-  {
-    titulo: 'Fluxos de Resíduos',
-    links: ['Plásticos & Polímeros', 'Vidro & Reutilizáveis', 'Papelão & Celulose', 'E-Waste & Eletrônicos', 'Metais & Ferrosos'],
-  },
-  {
-    titulo: 'Cooperativas & Rede',
-    links: ['Associações de Catadores', 'Credenciamento de Ecopontos', 'Créditos de Reciclagem', 'Portal Corporativo ESG', 'Tabela de Preços Justos'],
-  },
-]
+import styles from './Footer.module.css';
 
 export function Footer() {
   return (
-    <footer className={styles['footer']}>
-      <div className={styles['footer-grade']}>
-        <div>
-          <h3 className={styles['footer-marca']}>Ecoloop</h3>
-          <p>Infraestrutura digital para rastreabilidade comunitária, valorização da cadeia de catadores e inteligência circular com conformidade ESG de ponta a ponta.</p>
-          <div className={styles['footer-selos']}>
-            <span><Icon name="verified" /> Certificação ESG ISO 14001</span>
-            <span><Icon name="sync_alt" /> Logística Reversa Brasil</span>
-          </div>
+    <footer className={styles.footer}>
+      <div className={styles.footerContainer}>
+        <div className={styles.footerTopo}>
+          <section className={styles.identidade}>
+            <h2>Ecoloop</h2>
+            <p>Infraestrutura digital para rastreabilidade comunitária, valorização da cadeia de catadores e inteligência circular com conformidade ESG ponta a ponta.</p>
+            <div className={styles.certificacoes}>
+              <b>◉ Certificação ESG ISO 14001</b>
+              <b>⇄ Logística Reversa Brasil</b>
+            </div>
+          </section>
+
+          <nav className={styles.coluna} aria-label="Fluxos de resíduos">
+            <h3>Fluxos de Resíduos</h3>
+            <a href="#plasticos">Plásticos &amp; Polímeros</a>
+            <a href="#vidros">Vidro &amp; Reutilizáveis</a>
+            <a href="#papel">Papelão &amp; Celulose</a>
+            <a href="#eletronicos">E-Waste &amp; Eletrônicos</a>
+            <a href="#metais">Metais &amp; Ferrosos</a>
+          </nav>
+
+          <nav className={styles.coluna} aria-label="Cooperativas e rede">
+            <h3>Cooperativas &amp; Rede</h3>
+            <a href="#catadores">Associações de Catadores</a>
+            <a href="#credenciamento">Credenciamento de Ecopontos</a>
+            <a href="#creditos">Créditos de Reciclagem</a>
+            <a href="#portal">Portal Corporativo ESG</a>
+            <a href="#precos">Tabela de Preços Justos</a>
+          </nav>
+
+          <section className={styles.boletim}>
+            <h3>Boletim Ambiental</h3>
+            <p>Receba relatórios mensais de desvio de aterro e novas campanhas locais.</p>
+            <label>
+              <input type="email" placeholder="Seu melhor e-mail" aria-label="Seu melhor e-mail" />
+              <button type="button" aria-label="Assinar boletim">➤</button>
+            </label>
+            <small>Sem spam. Apenas dados auditáveis de impacto.</small>
+          </section>
         </div>
 
-        {colunas.map((coluna) => (
-          <div key={coluna.titulo}>
-            <h4>{coluna.titulo}</h4>
-            <ul>
-              {coluna.links.map((link) => (
-                <li key={link}><a href="#">{link}</a></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-
-        <div>
-          <h4>Boletim Ambiental</h4>
-          <p>Receba relatórios mensais de desvio de aterro e novas campanhas locais.</p>
-          <form onSubmit={(e) => e.preventDefault()}>
-            <input type="email" placeholder="seu.email@empresa.com" aria-label="E-mail" required />
-            <button type="submit" aria-label="Assinar"><Icon name="send" /></button>
-          </form>
-          <small>Sem spam. Apenas dados auditáveis de impacto.</small>
+        <div className={styles.footerBase}>
+          <p>© 2024 Plataforma Ecoloop. Gestão comunitária e circularidade transparente.</p>
+          <nav aria-label="Links legais">
+            <a href="#transparencia">Relatórios de Transparência</a>
+            <a href="#termos">Termos de Governança</a>
+            <a href="#privacidade">Privacidade de Dados LGPD</a>
+          </nav>
         </div>
-      </div>
-
-      <div className={styles['footer-base']}>
-        <p><Icon name="nature" /> © 2024 Plataforma Ecoloop. Gestão comunitária e circularidade transparente.</p>
-        <nav>
-          <a href="#">Relatórios de Transparência</a>
-          <a href="#">Termos e Governança</a>
-          <a href="#">Privacidade de Dados LGPD</a>
-        </nav>
       </div>
     </footer>
-  )
+  );
 }

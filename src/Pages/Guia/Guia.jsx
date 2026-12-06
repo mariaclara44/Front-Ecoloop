@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Footer } from "../../components/Footer";
+import { apiGet } from "../../services/api";
 import styles from "./Guia.module.css";
 
 const Icon = ({ name, className = "" }) => (
@@ -173,7 +173,23 @@ export function Guia() {
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState("todos");
   const [aberta, setAberta] = useState(null);
+  const [categoriasApi, setCategoriasApi] = useState([]);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let ativo = true;
+    apiGet("/api/categorias")
+      .then((dados) => {
+        if (ativo && Array.isArray(dados)) {
+          setCategoriasApi(dados.filter((item) => item.ativo));
+        }
+      })
+      .catch(() => {
+        if (ativo) setCategoriasApi([]);
+      });
+
+    return () => { ativo = false; };
+  }, []);
 
   const abrirChamado = () => {
     if (!WHATSAPP_NUMERO) {
@@ -200,8 +216,6 @@ export function Guia() {
   );
 
   return (
-    <>
-
       <main className={styles['guia']}>
         <section className={styles['hero']}>
           <div className={styles['container']}>
@@ -264,6 +278,42 @@ export function Guia() {
           {filtrados.length === 0 && <p className={styles['vazio']}>Nenhum material encontrado.</p>}
         </section>
 
+        {categoriasApi.length > 0 && (
+          <section className={`${styles['container']} ${styles['dados-api']}`}>
+            <div className={styles['dados-api-heading']}>
+              <span className={styles['dados-api-etiqueta']}>DADOS OFICIAIS DA REDE</span>
+              <h2>Categorias e impacto por material</h2>
+              <p>Pontuação, fator de CO₂ e orientações fornecidas pela API EcoLoop.</p>
+            </div>
+            <div className={styles['dados-api-grade']}>
+              {categoriasApi.map((item) => (
+                <article className={styles['dados-api-card']} key={item.id_categoria}>
+                  <h3>{item.nome}</h3>
+                  <p className={styles['dados-api-descricao']}>{item.descricao_curta}</p>
+                  <div className={styles['dados-api-metricas']}>
+                    <span>{item.pontos_por_kg} pts/kg</span>
+                    <span>CO₂: {item.fator_co2_por_kg} kg/kg</span>
+                  </div>
+                  {item.guia_descarte?.length > 0 ? (
+                    <details className={styles['dados-api-guia']}>
+                      <summary>Preparo e segurança</summary>
+                      {item.guia_descarte.map((guia) => (
+                        <div className={styles['dados-api-instrucao']} key={guia.id_guia}>
+                          <h4>{guia.titulo_item}</h4>
+                          <p><strong>Como preparar:</strong> {guia.como_preparar}</p>
+                          <p><strong>{guia.nivel_cuidado}:</strong> {guia.o_que_nao_fazer}</p>
+                        </div>
+                      ))}
+                    </details>
+                  ) : (
+                    <p className={styles['dados-api-sem-guia']}>Sem instruções detalhadas cadastradas.</p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className={styles['catadores']}>
           <div className={styles['container']}>
             <div className={styles['foto-area']}>
@@ -321,8 +371,5 @@ export function Guia() {
           </div>
         </section>
       </main>
-
-      <Footer />
-    </>
   );
 }
