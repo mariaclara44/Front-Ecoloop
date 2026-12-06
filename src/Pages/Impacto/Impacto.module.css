@@ -9,12 +9,13 @@
   min-height: 100vh;
   background: #f8f9fc;
   color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--sans);
   font-size: 13px;
 }
 
 .dashboard * {
   box-sizing: border-box;
+  font-family: var(--sans);
 }
 
 .header {
@@ -157,6 +158,9 @@
 
 .welcome h1 {
   font-size: 22px;
+  font-family: var(--sans);
+  font-weight: 800;
+  letter-spacing: -2px;
   margin: 0 0 7px;
 }
 
@@ -722,5 +726,43 @@
   .metrics,
   .rewards {
     grid-template-columns: 1fr;
+  }
+}
+
+.dashboard {
+  font-size: 14px;
+}
+
+.dashboard h1 {
+  font-size: clamp(36px, 4vw, 54px) !important;
+}
+
+.dashboard h2 {
+  font-size: clamp(28px, 3vw, 38px) !important;
+}
+
+.dashboard h3 {
+  font-size: clamp(17px, 1.8vw, 21px) !important;
+}
+
+.dashboard p:not([aria-hidden="true"]) {
+  font-size: 14px !important;
+}
+
+.dashboard small {
+  font-size: 10px !important;
+}
+
+@media (max-width: 700px) {
+  .dashboard h1 {
+    font-size: clamp(28px, 9vw, 35px) !important;
+  }
+
+  .dashboard h2 {
+    font-size: 29px !important;
+  }
+
+  .dashboard h3 {
+    font-size: 17px !important;
   }
 }
