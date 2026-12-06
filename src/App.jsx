@@ -1,6 +1,13 @@
+
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './App.css'
+import Impacto from './Pages/Impacto/Impacto.jsx'
 
+function App() {
+  return (
+    <>
+      <Impacto />
+    </>
 import { Header } from './components/Header'
 import { Inicio } from './Pages/Inicio/Inicio'
 import { Cadastro } from './Pages/Cadastro/Cadastro'
