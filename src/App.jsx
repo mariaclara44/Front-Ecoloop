@@ -1,19 +1,13 @@
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import './App.css'
-import Impacto from './Pages/Impacto/Impacto.jsx'
-
-function App() {
-  return (
-    <>
-      <Impacto />
-    </>
-import { Header } from './components/Header'
-import { Inicio } from './Pages/Inicio/Inicio'
-import { CadastroEcoponto } from './Pages/Cadastro/Cadastro'
-import { Ecoponto } from './Pages/Ecoponto/Ecoponto'
-import { Guia } from './Pages/Guia/Guia'
-import { Impacto } from './Pages/Impacto/Impacto'
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import './App.css';
+import { Header } from './components/Header';
+import { Footer } from './components/Footer';
+import Inicio from './Pages/Inicio/Inicio';
+import { CadastroEcoponto } from './Pages/Cadastro/Cadastro';
+import { Ecoponto } from './Pages/Ecoponto/Ecoponto';
+import { Guia } from './Pages/Guia/Guia';
+import Impacto from './Pages/Impacto/Impacto';
 
 function App() {
   return (
@@ -26,8 +20,9 @@ function App() {
         <Route path="/guia" element={<Guia />} />
         <Route path="/impacto" element={<Impacto />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;

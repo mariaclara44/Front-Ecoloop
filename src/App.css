@@ -56,6 +56,10 @@
   }
 }
 
+      :root {
+        background: #f9f7fc;
+        scrollbar-color: #b6c8bb #f9f7fc;
+      }
 #center {
   display: flex;
   flex-direction: column;
