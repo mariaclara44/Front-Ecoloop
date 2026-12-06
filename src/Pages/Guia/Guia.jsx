@@ -1,13 +1,22 @@
 import { useState } from "react";
-import Header from "../../components/Header";
-import Footer from  "../../components/Footer"
-import "./Guia.module.css";
+import { useNavigate } from "react-router-dom";
+import { Footer } from "../../components/Footer";
+import styles from "./Guia.module.css";
 
 const Icon = ({ name, className = "" }) => (
   <span className={`material-symbols-outlined ${className}`} aria-hidden="true">
     {name}
   </span>
 );
+
+// Ajuste aqui os destinos dos botões
+const DESTINOS = {
+  ecoponto: "/ecoponto",
+  rede: "/cadastro",
+  auditoria: "/impacto",
+};
+// Número com DDI e DDD, só dígitos. Ex.: 5511999999999
+const WHATSAPP_NUMERO = "";
 
 const CATEGORIAS = [
   { id: "todos", label: "Todos os Materiais", icon: "apps" },
@@ -21,7 +30,7 @@ const CATEGORIAS = [
 
 const MATERIAIS = [
   {
-    nome: "Blister de Medicamento",
+    nome: "Blister de Medicamento", slug: "blister",
     categorias: ["especiais", "plasticos", "metais"],
     icon: "medication", cor: "vermelho",
     selo: { texto: "Logística Reversa Obrigatória", icon: "sync_problem", cor: "vermelho" },
@@ -31,7 +40,7 @@ const MATERIAIS = [
     acao: "Ver Ecopontos que aceitam",
   },
   {
-    nome: "Vidros e Cacos de Frascos",
+    nome: "Vidros e Cacos de Frascos", slug: "vidro",
     categorias: ["vidros"],
     icon: "broken_image", cor: "verde",
     selo: { texto: "100% Reciclável Infinito", icon: "recycling", cor: "menta" },
@@ -41,7 +50,7 @@ const MATERIAIS = [
     acao: "Ver Ecopontos que aceitam",
   },
   {
-    nome: "Esponja Sintética de Cozinha",
+    nome: "Esponja Sintética de Cozinha", slug: "esponja",
     categorias: ["plasticos", "especiais"],
     icon: "cleaning_services", cor: "vermelho",
     selo: { texto: "Não Reciclável no Lixo Comum", icon: "delete", cor: "lilas" },
@@ -51,7 +60,7 @@ const MATERIAIS = [
     acao: "Ver Postos Especializados",
   },
   {
-    nome: "Embalagem Cartonada (Tetra Pak)",
+    nome: "Embalagem Cartonada (Tetra Pak)", slug: "cartonada",
     categorias: ["papel"],
     icon: "package_2", cor: "menta",
     selo: { texto: "100% Reciclável Composto", icon: "recycling", cor: "menta" },
@@ -61,7 +70,7 @@ const MATERIAIS = [
     acao: "Ver Ecopontos que aceitam",
   },
   {
-    nome: "Latas de Aerossol e Spray",
+    nome: "Latas de Aerossol e Spray", slug: "aerossol",
     categorias: ["metais", "especiais"],
     icon: "cloud_download", cor: "azul",
     selo: { texto: "Reciclável com Cuidados", icon: "recycling", cor: "oliva" },
@@ -71,7 +80,7 @@ const MATERIAIS = [
     acao: "Ver Ecopontos que aceitam",
   },
   {
-    nome: "Garrafas PET e Frascos PEAD",
+    nome: "Garrafas PET e Frascos PEAD", slug: "pet",
     categorias: ["plasticos"],
     icon: "water_bottle", cor: "verde",
     selo: { texto: "100% Reciclável de Alto Valor", icon: "recycling", cor: "menta" },
@@ -81,7 +90,7 @@ const MATERIAIS = [
     acao: "Ver Ecopontos que aceitam",
   },
   {
-    nome: "Óleo Vegetal de Fritura",
+    nome: "Óleo Vegetal de Fritura", slug: "oleo",
     categorias: ["especiais"],
     icon: "oil_barrel", cor: "azul",
     selo: { texto: "Altíssimo Impacto Hídrico", icon: "water_drop", cor: "vermelho" },
@@ -91,7 +100,7 @@ const MATERIAIS = [
     acao: "Ver Pontos de Coleta de Óleo",
   },
   {
-    nome: "Resíduos Orgânicos de Cozinha",
+    nome: "Resíduos Orgânicos de Cozinha", slug: "organicos",
     categorias: ["organicos"],
     icon: "potted_plant", cor: "verde",
     selo: { texto: "100% Compostável", icon: "compost", cor: "oliva" },
@@ -101,7 +110,7 @@ const MATERIAIS = [
     acao: "Pátios de Compostagem Comunitária",
   },
   {
-    nome: "Papéis Engordurados & Fitas Adesivas",
+    nome: "Papéis Engordurados & Fitas Adesivas", slug: "rejeitos", acaoTipo: "faq",
     categorias: ["papel", "especiais"],
     icon: "receipt_long", cor: "lilas",
     selo: { texto: "Rejeito Não Reciclável", icon: "cancel", cor: "lilas" },
@@ -138,32 +147,50 @@ const SINONIMOS = {
 
 const normalizar = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-function Card({ m }) {
+function Card({ m, onAcao }) {
   return (
-    <article className="card">
-      <div className="card-topo">
-        <span className={`card-icone ${m.cor}`}><Icon name={m.icon} /></span>
-        <span className={`selo ${m.selo.cor}`}><Icon name={m.selo.icon} /> {m.selo.texto}</span>
+    <article className={styles['card']}>
+      <div className={styles['card-topo']}>
+        <span className={`${styles['card-icone']} ${styles[m.cor]}`}><Icon name={m.icon} /></span>
+        <span className={`${styles.selo} ${styles[m.selo.cor]}`}><Icon name={m.selo.icon} /> {m.selo.texto}</span>
       </div>
       <h3>{m.nome}</h3>
-      <p className="descricao">{m.descricao}</p>
-      <div className="dica cinza">
+      <p className={styles['descricao']}>{m.descricao}</p>
+      <div className={`${styles['dica']} ${styles['cinza']}`}>
         <Icon name="check_circle" />
         <p><strong>{m.preparo[0]}</strong> {m.preparo[1]}</p>
       </div>
-      <div className="dica clara">
+      <div className={`${styles['dica']} ${styles['clara']}`}>
         <Icon name="help" />
         <p><strong>{m.alerta[0]}</strong> {m.alerta[1]}</p>
       </div>
-      <button className="card-acao">{m.acao} <Icon name="arrow_forward" /></button>
+      <button className={styles['card-acao']} onClick={() => onAcao(m)}>{m.acao} <Icon name="arrow_forward" /></button>
     </article>
   );
 }
 
-export default function GuiaDescarte() {
+export function Guia() {
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState("todos");
   const [aberta, setAberta] = useState(null);
+  const navigate = useNavigate();
+
+  const abrirChamado = () => {
+    if (!WHATSAPP_NUMERO) {
+      alert("Configure WHATSAPP_NUMERO no topo do Guia.jsx");
+      return;
+    }
+    const texto = encodeURIComponent("Olá! Não encontrei meu resíduo no guia de descarte da Ecoloop.");
+    window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${texto}`, "_blank", "noopener");
+  };
+
+  const aoClicarCard = (m) => {
+    if (m.acaoTipo === "faq") {
+      document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    navigate(`${DESTINOS.ecoponto}?material=${m.slug}`);
+  };
 
   const termo = normalizar(busca.trim());
   const filtrados = MATERIAIS.filter(
@@ -174,29 +201,28 @@ export default function GuiaDescarte() {
 
   return (
     <>
-      <Header />
 
-      <main className="guia">
-        <section className="hero">
-          <div className="container">
-            <div className="hero-barra">
-              <span className="etiqueta">● DIRETÓRIO OFICIAL DE TRIAGEM • ATUALIZAÇÃO 2024</span>
+      <main className={styles['guia']}>
+        <section className={styles['hero']}>
+          <div className={styles['container']}>
+            <div className={styles['hero-barra']}>
+              <span className={styles['etiqueta']}>● DIRETÓRIO OFICIAL DE TRIAGEM • ATUALIZAÇÃO 2026</span>
               <div>
                 <span><Icon name="verified_user" /> Protocolo ABNT NBR 10004</span>
                 <span><Icon name="handshake" /> +48 Cooperativas Integradas</span>
               </div>
             </div>
-            <div className="hero-conteudo">
+            <div className={styles['hero-conteudo']}>
               <div>
                 <h1>Guia Prático: Como Descartar Cada Material Corretamente</h1>
                 <p>Evite a contaminação dos recicláveis e proteja a segurança dos trabalhadores das cooperativas. Um único resíduo incorreto pode inviabilizar fardos inteiros de triagem.</p>
               </div>
-              <div className="estatistica">
+              <div className={styles['estatistica']}>
                 <Icon name="eco" />
                 <div><strong>89.4%</strong><span>Taxa de pureza média dos fardos triados</span></div>
               </div>
             </div>
-            <div className="busca">
+            <div className={styles['busca']}>
               <label>
                 <Icon name="search" />
                 <input
@@ -206,7 +232,7 @@ export default function GuiaDescarte() {
                   placeholder="Pesquise um objeto (ex: blister de remédio, espelho quebrado, caixa de leite, fita adesiva, aerosol...)"
                 />
               </label>
-              <div className="busca-comuns">
+              <div className={styles['busca-comuns']}>
                 <span>Buscas comuns:</span>
                 {BUSCAS.map((b) => (
                   <button key={b} onClick={() => { setBusca(b); setCategoria("todos"); }}>{b}</button>
@@ -216,10 +242,10 @@ export default function GuiaDescarte() {
           </div>
         </section>
 
-        <div className="filtros">
-          <div className="container">
+        <div className={styles['filtros']}>
+          <div className={styles['container']}>
             {CATEGORIAS.map((c) => (
-              <button key={c.id} className={`${c.id} ${categoria === c.id ? "ativo" : ""}`} onClick={() => setCategoria(c.id)}>
+              <button key={c.id} className={`${styles[c.id] ?? ''} ${categoria === c.id ? styles.ativo : ''}`} onClick={() => setCategoria(c.id)}>
                 <Icon name={c.icon} /> {c.label}
                 {c.id === "todos" && <span>({MATERIAIS.length})</span>}
               </button>
@@ -227,38 +253,38 @@ export default function GuiaDescarte() {
           </div>
         </div>
 
-        <section className="container diretorio">
-          <div className="diretorio-titulo">
+        <section className={`${styles['container']} ${styles['diretorio']}`}>
+          <div className={styles['diretorio-titulo']}>
             <h2>Diretório de Triagem <small>{filtrados.length} itens disponíveis</small></h2>
             <span><Icon name="lightbulb" /> Dica: Higienize embalagens com água de reúso</span>
           </div>
-          <div className="grade">
-            {filtrados.map((m) => <Card key={m.nome} m={m} />)}
+          <div className={styles['grade']}>
+            {filtrados.map((m) => <Card key={m.nome} m={m} onAcao={aoClicarCard} />)}
           </div>
-          {filtrados.length === 0 && <p className="vazio">Nenhum material encontrado.</p>}
+          {filtrados.length === 0 && <p className={styles['vazio']}>Nenhum material encontrado.</p>}
         </section>
 
-        <section className="catadores">
-          <div className="container">
-            <div className="foto-area">
+        <section className={styles['catadores']}>
+          <div className={styles['container']}>
+            <div className={styles['foto-area']}>
               {/* Coloque a foto em public/catadora.jpg */}
               <figure style={{ backgroundImage: "linear-gradient(transparent 45%, rgba(0,35,20,.9)), url(/catadora.jpg)" }}>
                 <figcaption>
-                  <span className="etiqueta">Linha de Frente ESG</span>
+                  <span className={styles['etiqueta']}>Linha de Frente ESG</span>
                   <blockquote>"Nosso trabalho não é mexer em lixo, é resgatar valor e preservar o futuro do planeta."</blockquote>
                   <small>Dona Lindalva • Cooperativa Coopercicla</small>
                 </figcaption>
               </figure>
-              <div className="zero">
+              <div className={styles['zero']}>
                 <Icon name="medical_services" />
                 <div><strong>Zero Acidentes</strong><span>Vidro protegido e seringas fora do reciclável salvam vidas diariamente.</span></div>
               </div>
             </div>
             <div>
-              <span className="etiqueta menta"><Icon name="favorite" /> RESPONSABILIDADE SOCIAL COMPARTILHADA</span>
+              <span className={`${styles['etiqueta']} ${styles['menta']}`}><Icon name="favorite" /> RESPONSABILIDADE SOCIAL COMPARTILHADA</span>
               <h2>Respeito aos Catadores: O impacto humano da sua triagem doméstica</h2>
               <p>Mais de 90% de todo o material efetivamente reciclado no Brasil passa pelas mãos de mais de 800 mil catadores de materiais reutilizáveis e recicláveis. Quando você descarta uma embalagem suja com fezes de animais, seringas desprotegidas ou cacos soltos, o risco ocupacional é imediato.</p>
-              <div className="beneficios">
+              <div className={styles['beneficios']}>
                 <div>
                   <h3><Icon name="soap" /> Salubridade</h3>
                   <p>Enxaguar a lata de molho ou a caixa de iogurte impede que fungos e bactérias proliferem durante o armazenamento na cooperativa.</p>
@@ -268,30 +294,30 @@ export default function GuiaDescarte() {
                   <p>Fardos limpos e sem rejeitos misturados são vendidos à indústria por valores até 40% maiores por tonelada métrica.</p>
                 </div>
               </div>
-              <div className="botoes">
-                <button className="btn-primario"><Icon name="groups" /> Conheça a Rede de Cooperativas</button>
-                <button className="btn-branco">Auditoria de Créditos de Logística <Icon name="chevron_right" /></button>
+              <div className={styles['botoes']}>
+                <button className={styles['btn-primario']} onClick={() => navigate(DESTINOS.rede)}><Icon name="groups" /> Conheça a Rede de Cooperativas</button>
+                <button className={styles['btn-branco']} onClick={() => navigate(DESTINOS.auditoria)}>Auditoria de Créditos de Logística <Icon name="chevron_right" /></button>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="faq">
-          <span className="etiqueta">CENTRAL DE DÚVIDAS RECORRENTES</span>
+        <section id="faq" className={styles['faq']}>
+          <span className={styles['etiqueta']}>CENTRAL DE DÚVIDAS RECORRENTES</span>
           <h2>Perguntas Frequentes da Comunidade</h2>
           <p>As respostas técnicas que eliminam qualquer incerteza na hora de separar os seus resíduos domésticos.</p>
           {FAQ.map(([pergunta, resposta], i) => (
-            <div className="faq-item" key={pergunta}>
+            <div className={styles['faq-item']} key={pergunta}>
               <button aria-expanded={aberta === i} onClick={() => setAberta(aberta === i ? null : i)}>
                 {pergunta} <Icon name={aberta === i ? "expand_less" : "expand_more"} />
               </button>
               {aberta === i && <p>{resposta}</p>}
             </div>
           ))}
-          <div className="chamado">
+          <div className={styles['chamado']}>
             <Icon name="support_agent" />
             <div><strong>Não encontrou o seu resíduo no catálogo?</strong><span>Consulte os fiscais de triagem via canal direto no WhatsApp comunitário.</span></div>
-            <button className="btn-primario">Abrir Chamado de Dúvida</button>
+            <button className={styles['btn-primario']} onClick={abrirChamado}>Abrir Chamado de Dúvida</button>
           </div>
         </section>
       </main>

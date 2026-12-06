@@ -10,7 +10,7 @@ function App() {
     </>
 import { Header } from './components/Header'
 import { Inicio } from './Pages/Inicio/Inicio'
-import { Cadastro } from './Pages/Cadastro/Cadastro'
+import { CadastroEcoponto } from './Pages/Cadastro/Cadastro'
 import { Ecoponto } from './Pages/Ecoponto/Ecoponto'
 import { Guia } from './Pages/Guia/Guia'
 import { Impacto } from './Pages/Impacto/Impacto'
@@ -21,7 +21,7 @@ function App() {
       <Header />
       <Routes>
         <Route path="/" element={<Inicio />} />
-        <Route path="/cadastro" element={<Cadastro />} />
+        <Route path="/cadastro" element={<CadastroEcoponto />} />
         <Route path="/ecoponto" element={<Ecoponto />} />
         <Route path="/guia" element={<Guia />} />
         <Route path="/impacto" element={<Impacto />} />
