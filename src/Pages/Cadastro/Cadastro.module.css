@@ -1,0 +1,89 @@
+/* Reset básico para tirar margens padrão do navegador */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Container principal vindo do Figma */
+.pagina-cadastro {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #FAF8FF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Área centralizada para não estourar os 1280px */
+.conteudo-principal {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px 60px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.secao-titulo h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #131B2E;
+  margin-bottom: 8px;
+}
+
+.secao-titulo p {
+  font-size: 16px;
+  color: #3F4942;
+}
+
+/* Estilo base para o formulário */
+.card-formulario {
+  background-color: #FFFFFF;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-formulario h2 {
+  font-size: 20px;
+  color: #004629;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3F4942;
+}
+
+.campo input {
+  padding: 12px 16px;
+  border: 1px solid #D9DEDB;
+  border-radius: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+}
+
+.btn-salvar {
+  align-self: flex-start;
+  padding: 12px 24px;
+  background-color: #05603A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,5 +1,4 @@
-import React from 'react';
-import './Header.css';
+import './Header.module.css';
 
 export function Header() {
   return (

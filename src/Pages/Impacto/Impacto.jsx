@@ -1,13 +1,4 @@
-
-import React from "react";
-import "./Pagina3.css";
-
-const metricas = [
-  { titulo: "Créditos Verdes Acumulados", valor: "1.450", unidade: "EcoPontos", descricao: "Pontuação acumulada por suas ações sustentáveis." },
-  { titulo: "CO₂ Mitigado", valor: "428", unidade: "kg CO₂", descricao: "Emissões evitadas por meio de boas práticas ambientais." },
-  { titulo: "Óleo de Reuso", valor: "184,5", unidade: "kg", descricao: "Material coletado para reaproveitamento." },
-  { titulo: "Resíduos Reciclados", valor: "3.200", unidade: "Litros", descricao: "Materiais encaminhados para reciclagem." }
-];
+import "./Impacto.module.css";
 
 const beneficios = [
   {
@@ -43,34 +34,10 @@ const descartes = [
   ["10/10/2026", "Verde Cooperativa", "Resíduos orgânicos", "Coleta confirmada", "+90"]
 ];
 
-export default function Pagina3() {
+export function Impacto() {
   return (
     <div className="pagina3">
-
-      <header className="header3">
-        <div className="logo3">
-          <span>♻</span>
-          <strong>EcoLoop</strong>
-        </div>
-
-        <nav>
-          <a href="/">Início</a>
-          <a href="#creditos3">Pontos</a>
-          <a href="#creditos3">Carteira</a>
-          <a href="#beneficios3">Guia de Descarte</a>
-          <a href="#impacto3">Meu Impacto</a>
-          <a href="#ranking3">Cooperativas</a>
-        </nav>
-
-        <div className="acoes-header3">
-          <button>Buscar</button>
-          <button className="verde3">Cadastrar Cooperativa</button>
-          <span>🔔</span>
-        </div>
-      </header>
-
       <main className="conteudo3">
-
         <section className="perfil3">
           <div className="perfil-info3">
             <img
@@ -115,18 +82,45 @@ export default function Pagina3() {
           </div>
 
           <div className="metricas3">
-            {metricas.map((item, index) => (
-              <article className="metrica3" key={item.titulo}>
-                <div className="metrica-topo3">
-                  <span>{item.titulo}</span>
-                  <span>♻</span>
-                </div>
+            <div className="metrica3">
+              <div className="metrica-topo3">
+                <p>Créditos Verdes Acumulados</p>
+                <p>♻</p>
+              </div>
+              <h3>1.450 <small>EcoPontos</small></h3>
+              <p>Pontuação acumulada por suas ações sustentáveis.</p>
+              <strong>↗ Impacto positivo</strong>
+            </div>
 
-                <h3>{item.valor} <small>{item.unidade}</small></h3>
-                <p>{item.descricao}</p>
-                <strong>↗ Impacto positivo</strong>
-              </article>
-            ))}
+            <div className="metrica3">
+              <div className="metrica-topo3">
+                <p>CO₂ Mitigado</p>
+                <p>♻</p>
+              </div>
+              <h3>428 <small>kg CO₂</small></h3>
+              <p>Emissões evitadas por meio de boas práticas ambientais.</p>
+              <strong>↗ Impacto positivo</strong>
+            </div>
+
+            <div className="metrica3">
+              <div className="metrica-topo3">
+                <p>Óleo de Reuso</p>
+                <p>♻</p>
+              </div>
+              <h3>184,5 <small>kg</small></h3>
+              <p>Material coletado para reaproveitamento.</p>
+              <strong>↗ Impacto positivo</strong>
+            </div>
+
+            <div className="metrica3">
+              <div className="metrica-topo3">
+                <p>Resíduos Reciclados</p>
+                <p>♻</p>
+              </div>
+              <h3>3.200 <small>Litros</small></h3>
+              <p>Materiais encaminhados para reciclagem.</p>
+              <strong>↗ Impacto positivo</strong>
+            </div>
           </div>
         </section>
 
@@ -184,17 +178,22 @@ export default function Pagina3() {
             <h3>🏆 Top Bairro</h3>
             <p>Ranking baseado nas contribuições sustentáveis da comunidade.</p>
 
-            {[
-              ["1", "Jardim", "1.450 pts"],
-              ["2", "Centro", "1.300 pts"],
-              ["3", "Vila Nova", "1.100 pts"],
-              ["4", "Vila Verde", "980 pts"]
-            ].map((item) => (
-              <div className="ranking-item3" key={item[0]}>
-                <span>🏅 {item[1]}</span>
-                <strong>{item[2]}</strong>
-              </div>
-            ))}
+            <div className="ranking-item3">
+              <span>🏅 Jardim</span>
+              <strong>1.450 pts</strong>
+            </div>
+            <div className="ranking-item3">
+              <span>🏅 Centro</span>
+              <strong>1.300 pts</strong>
+            </div>
+            <div className="ranking-item3">
+              <span>🏅 Vila Nova</span>
+              <strong>1.100 pts</strong>
+            </div>
+            <div className="ranking-item3">
+              <span>🏅 Vila Verde</span>
+              <strong>980 pts</strong>
+            </div>
           </div>
         </section>
 
@@ -265,7 +264,6 @@ export default function Pagina3() {
           </div>
           <button className="verde3">Adicionar Condomínio</button>
         </section>
-
       </main>
 
       <footer className="footer3">
@@ -308,7 +306,8 @@ export default function Pagina3() {
           <span>Privacidade · Termos de Uso · Acessibilidade</span>
         </div>
       </footer>
-
     </div>
   );
 }
+
+export default Impacto;
