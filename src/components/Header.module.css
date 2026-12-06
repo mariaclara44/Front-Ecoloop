@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+.header {
+  width: 100%;
+  height: 80px;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(24px);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-container {
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Lado Esquerdo */
+.header-esquerda {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo-img {
+  height: 56px;
+  width: auto;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.menu-link {
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3F4942;
+  display: flex;
+  align-items: center;
+}
+
+.menu-link:hover {
+  background-color: #f5f5f5;
+}
+
+.menu-link.ativo {
+  background-color: #F2F0EF;
+  color: #004629;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.link-com-selo {
+  gap: 6px;
+}
+
+.selo-novo {
+  background-color: #ADD58F;
+  color: #002113;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+/* Lado Direito */
+.header-direita {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-buscar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background-color: #F8F8F8;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  color: #3F4942;
+  cursor: pointer;
+}
+
+.btn-principal {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background-color: #05603A;
+  color: #FFFFFF;
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0px 1px 3px rgba(5, 96, 58, 0.2);
+}
+
+.btn-notificacao {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bolinha-verde {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background-color: #5DB967;
+  border-radius: 50%;
+}
+
+.perfil-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.perfil-foto {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.perfil-info p {
+  margin: 0;
+}
+
+.perfil-nome {
+  font-size: 12px;
+  font-weight: 600;
+  color: #131B2E;
+  line-height: 15px;
+}
+
+.perfil-nivel {
+  font-size: 11px;
+  font-weight: 600;
+  color: #006C49;
+  line-height: 14px;
+}
+
+/* Tamanhos dos ícones */
+.icone-pequeno {
+  width: 14px;
+  height: 14px;
+}
+
+.icone-medio {
+  width: 16px;
+  height: 16px;
+}
