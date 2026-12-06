@@ -1,314 +1,299 @@
 
-import React from "react";
-import "./Pagina3.css";
+import styles from './Impacto.module.css'
 
-const metricas = [
-  { titulo: "Créditos Verdes Acumulados", valor: "1.450", unidade: "EcoPontos", descricao: "Pontuação acumulada por suas ações sustentáveis." },
-  { titulo: "CO₂ Mitigado", valor: "428", unidade: "kg CO₂", descricao: "Emissões evitadas por meio de boas práticas ambientais." },
-  { titulo: "Óleo de Reuso", valor: "184,5", unidade: "kg", descricao: "Material coletado para reaproveitamento." },
-  { titulo: "Resíduos Reciclados", valor: "3.200", unidade: "Litros", descricao: "Materiais encaminhados para reciclagem." }
-];
-
-const beneficios = [
+const indicadores = [
   {
-    imagem: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500",
-    titulo: "Desconto IPTU Verde 2025",
-    descricao: "Incentivo sustentável com benefícios para quem adota práticas ecológicas.",
-    botao: "Resgatar Adiantamento"
+    titulo: 'Créditos acumulados',
+    valor: '1.450',
+    unidade: 'pontos',
+    descricao: 'Créditos conquistados com suas ações sustentáveis.',
+    cor: 'verde',
+    icone: '♻️',
   },
   {
-    imagem: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=500",
-    titulo: "Cupom 15% Feiras Orgânicas",
-    descricao: "Desconto em feiras e estabelecimentos que valorizam a produção sustentável.",
-    botao: "Emitir Cupom"
+    titulo: 'Árvores equivalentes',
+    valor: '428',
+    unidade: 'árvores',
+    descricao: 'Contribuição equivalente para o meio ambiente.',
+    cor: 'menta',
+    icone: '🌳',
   },
   {
-    imagem: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500",
-    titulo: "Fundo de EPI para Cooperativas",
-    descricao: "Incentivo para cooperativas que trabalham com reciclagem.",
-    botao: "Doar Meus Pontos"
+    titulo: 'CO₂ evitado',
+    valor: '184,5',
+    unidade: 'kg',
+    descricao: 'Redução estimada de emissão de carbono.',
+    cor: 'azul',
+    icone: '☁️',
   },
   {
-    imagem: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=500",
-    titulo: "Troca de Baterias & Tech",
-    descricao: "Troque materiais eletrônicos usados por benefícios e recompensas.",
-    botao: "Resgatar Voucher"
-  }
-];
+    titulo: 'Materiais reciclados',
+    valor: '3.200',
+    unidade: 'kg',
+    descricao: 'Materiais encaminhados para reciclagem.',
+    cor: 'lilas',
+    icone: '📦',
+  },
+]
 
-const descartes = [
-  ["28/11/2026", "Coop. ReciclaValinhos", "Plásticos PET, Papel e Papelão", "Reciclagem Verificada", "+120"],
-  ["05/11/2026", "MR Reciclagem", "Metais e materiais antigos", "Processo aprovado", "+300"],
-  ["21/10/2026", "EcoPonto Valinhos", "Óleo de cozinha usado", "Descarte sustentável", "+180"],
-  ["10/10/2026", "Verde Cooperativa", "Resíduos orgânicos", "Coleta confirmada", "+90"]
-];
+const recompensas = [
+  {
+    categoria: 'Sustentabilidade',
+    titulo: 'Desconto IPTU Verde 2025',
+    descricao: 'Desconto especial para quem contribui com práticas sustentáveis.',
+    pontos: '500 pontos',
+    imagem: '🌱',
+  },
+  {
+    categoria: 'Alimentação',
+    titulo: 'Cupom 15% Feiras Orgânicas',
+    descricao: 'Aproveite descontos em produtos frescos e orgânicos.',
+    pontos: '250 pontos',
+    imagem: '🥬',
+  },
+  {
+    categoria: 'Tecnologia',
+    titulo: 'Fundo de E-lixo para Cooperativas',
+    descricao: 'Incentivo para cooperativas de reciclagem eletrônica.',
+    pontos: '350 pontos',
+    imagem: '🔌',
+  },
+  {
+    categoria: 'Reciclagem',
+    titulo: 'Troca de Baterias e Tech',
+    descricao: 'Receba benefícios ao entregar baterias e eletrônicos.',
+    pontos: '300 pontos',
+    imagem: '🔋',
+  },
+]
 
-export default function Pagina3() {
+const atividades = [
+  ['28/11/2026', 'Descarte de eletrônicos', 'Ponto EcoLoop Centro', '+120'],
+  ['25/11/2026', 'Reciclagem de papel', 'Cooperativa Verde', '+300'],
+  ['20/11/2026', 'Entrega de plástico', 'Ponto EcoLoop Norte', '+180'],
+  ['15/11/2026', 'Descarte de pilhas', 'Estação Sustentável', '+90'],
+]
+
+function Impacto() {
   return (
-    <div className="pagina3">
-
-      <header className="header3">
-        <div className="logo3">
+    <div className={styles.dashboard}>
+      <header className={styles.header}>
+        <div className={styles.logo}>
           <span>♻</span>
-          <strong>EcoLoop</strong>
+          <div>
+            <strong>EcoLoop</strong>
+            <small>Faça parte da mudança</small>
+          </div>
         </div>
 
-        <nav>
-          <a href="/">Início</a>
-          <a href="#creditos3">Pontos</a>
-          <a href="#creditos3">Carteira</a>
-          <a href="#beneficios3">Guia de Descarte</a>
-          <a href="#impacto3">Meu Impacto</a>
-          <a href="#ranking3">Cooperativas</a>
+        <nav className={styles.nav}>
+          <a href="#">Início</a>
+          <a href="#">Pontos de Coleta</a>
+          <a href="#" className={styles.active}>Guia de Descarte</a>
+          <a href="#">Minhas Pilhas</a>
+          <a href="#">Impacto</a>
+          <a href="#">Cooperativas</a>
         </nav>
 
-        <div className="acoes-header3">
-          <button>Buscar</button>
-          <button className="verde3">Cadastrar Cooperativa</button>
-          <span>🔔</span>
+        <div className={styles.headerActions}>
+          <span className={styles.points}>🌱 1.450 pts</span>
+          <button className={styles.headerButton}>Cadastrar Descarte</button>
+          <span className={styles.avatarSmall}>👩🏻</span>
         </div>
       </header>
 
-      <main className="conteudo3">
-
-        <section className="perfil3">
-          <div className="perfil-info3">
-            <img
-              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150"
-              alt="Foto do perfil"
-            />
-
+      <main className={styles.main}>
+        <section className={styles.welcome}>
+          <div className={styles.profile}>
+            <div className={styles.profilePhoto}>👩🏻</div>
             <div>
-              <div className="tags3">
-                <span>🌱 Sustentabilidade</span>
-                <span>Eco Premium</span>
-                <span>Parceira Verde</span>
-              </div>
-
-              <h2>Olá, Clara Mendes!</h2>
+              <span className={styles.eyebrow}>BEM-VINDA DE VOLTA!</span>
+              <h1>Olá, Clara Mendes!</h1>
               <p>
-                Sua dedicação e compromisso estão regenerando a comunidade
-                e apoiando diretamente cooperativas locais em São Paulo.
+                Sua jornada sustentável está transformando a comunidade e
+                ajudando diretamente a preservar nosso planeta.
               </p>
-
-              <div className="progresso3">
-                <div />
+              <div className={styles.tags}>
+                <span>🌿 Eco Warrior</span>
+                <span>🏆 Membro desde 2024</span>
+                <span>⭐ Nível Ouro</span>
               </div>
-
-              <small>Seu impacto ambiental está crescendo a cada dia!</small>
             </div>
           </div>
 
-          <div className="botoes-perfil3">
-            <button className="verde3">♻ Registrar Novo Descarte</button>
-            <button>▤ Certificado ESG Pessoal</button>
+          <div className={styles.profileActions}>
+            <button className={styles.primaryButton}>＋ Registrar Novo Descarte</button>
+            <button className={styles.secondaryButton}>◉ Certificado ESG Pessoal</button>
           </div>
         </section>
 
-        <section id="creditos3" className="secao3">
-          <div className="titulo3">
+        <section className={styles.section}>
+          <div className={styles.sectionHeading}>
             <div>
-              <span className="subtitulo3">SEU IMPACTO AMBIENTAL</span>
+              <span className={styles.eyebrow}>SEU IMPACTO ECOLÓGICO</span>
               <h2>Métricas de Impacto Consolidado</h2>
             </div>
-            <span className="status3">● Sustentabilidade em evolução</span>
+            <span className={styles.updated}>● Dados atualizados em tempo real</span>
           </div>
 
-          <div className="metricas3">
-            {metricas.map((item, index) => (
-              <article className="metrica3" key={item.titulo}>
-                <div className="metrica-topo3">
+          <div className={styles.metrics}>
+            {indicadores.map((item) => (
+              <article className={`${styles.metricCard} ${styles[item.cor]}`} key={item.titulo}>
+                <div className={styles.metricTop}>
                   <span>{item.titulo}</span>
-                  <span>♻</span>
+                  <span className={styles.metricIcon}>{item.icone}</span>
                 </div>
-
-                <h3>{item.valor} <small>{item.unidade}</small></h3>
+                <div className={styles.metricValue}>
+                  {item.valor}
+                  <small>{item.unidade}</small>
+                </div>
                 <p>{item.descricao}</p>
-                <strong>↗ Impacto positivo</strong>
+                <div className={styles.progress}>
+                  <span />
+                </div>
+                <small className={styles.metricFooter}>↗ Ver detalhes</small>
               </article>
             ))}
           </div>
         </section>
 
-        <section id="beneficios3" className="secao3">
-          <div className="titulo3">
+        <section className={styles.section}>
+          <div className={styles.sectionHeading}>
             <div>
-              <span className="subtitulo3">RECOMPENSAS E BENEFÍCIOS</span>
+              <span className={styles.eyebrow}>CONQUISTE BENEFÍCIOS</span>
               <h2>Carteira de Créditos Verdes & Recompensas</h2>
-              <p>Troque seus pontos por benefícios e incentive práticas sustentáveis.</p>
+              <p className={styles.sectionDescription}>
+                Troque seus pontos por benefícios que fazem a diferença.
+              </p>
             </div>
-
-            <div className="saldo3">
-              Saldo disponível
-              <strong>🌿 1.450 pts</strong>
-            </div>
+            <span className={styles.points}>Saldo disponível: 1.450 pts</span>
           </div>
 
-          <div className="beneficios3">
-            {beneficios.map((item) => (
-              <article className="card-beneficio3" key={item.titulo}>
-                <img src={item.imagem} alt={item.titulo} />
-
-                <div>
+          <div className={styles.rewards}>
+            {recompensas.map((item) => (
+              <article className={styles.rewardCard} key={item.titulo}>
+                <div className={styles.rewardImage}>
+                  <span>{item.imagem}</span>
+                  <small>{item.categoria}</small>
+                </div>
+                <div className={styles.rewardContent}>
                   <h3>{item.titulo}</h3>
                   <p>{item.descricao}</p>
-                  <button>♻ {item.botao}</button>
+                  <span className={styles.rewardPoints}>{item.pontos}</span>
+                  <button className={styles.rewardButton}>Resgatar benefício</button>
                 </div>
               </article>
             ))}
           </div>
-
-          <p className="catalogo3">Ver Catálogo Completo de Benefícios e Parcerias →</p>
         </section>
 
-        <section className="destaques3">
-          <div className="banner3">
-            <span className="etiqueta3">♻ Desafio Sustentável da Semana</span>
+        <section className={styles.featureSection}>
+          <div className={styles.feature}>
+            <span className={styles.featureTag}>♻ Campanha Sustentável</span>
             <h2>Descarte Zero de Eletrônicos Quebrados</h2>
             <p>
-              Encaminhe equipamentos eletrônicos sem uso para a reciclagem
-              e ajude a reduzir os impactos ambientais.
+              Encaminhe seus eletrônicos para a reciclagem e contribua
+              para um futuro mais sustentável.
             </p>
-
-            <div className="barra3">
-              <div />
-            </div>
-
-            <div className="banner-rodape3">
-              <span>🌱 Faça parte de um futuro sustentável!</span>
-              <button>Localizar Ecoponto Verificado →</button>
-            </div>
+            <span className={styles.featurePoints}>+200 PONTOS DE BÔNUS</span>
+            <button>Localizar Ecoponto Próximo ↗</button>
           </div>
 
-          <div className="ranking3" id="ranking3">
+          <aside className={styles.topList}>
             <h3>🏆 Top Bairro</h3>
-            <p>Ranking baseado nas contribuições sustentáveis da comunidade.</p>
-
+            <p>Ranking local de sustentabilidade</p>
             {[
-              ["1", "Jardim", "1.450 pts"],
-              ["2", "Centro", "1.300 pts"],
-              ["3", "Vila Nova", "1.100 pts"],
-              ["4", "Vila Verde", "980 pts"]
+              ['1º', 'Jardim das Flores', '1.850 pts'],
+              ['2º', 'Parque Verde', '1.620 pts'],
+              ['3º', 'Condomínio Novo', '1.490 pts'],
+              ['4º', 'Vila Central', '1.450 pts'],
             ].map((item) => (
-              <div className="ranking-item3" key={item[0]}>
-                <span>🏅 {item[1]}</span>
-                <strong>{item[2]}</strong>
+              <div className={styles.ranking} key={item[0]}>
+                <span>{item[0]}</span>
+                <strong>{item[1]}</strong>
+                <b>{item[2]}</b>
               </div>
             ))}
-          </div>
+          </aside>
         </section>
 
-        <section className="historico3" id="impacto3">
-          <div className="titulo3">
+        <section className={styles.section}>
+          <div className={styles.sectionHeading}>
             <div>
-              <span className="subtitulo3">♻ ACOMPANHAMENTO AMBIENTAL</span>
-              <h2>Extrato Auditado de Descartes Realizados</h2>
-              <p>Confira o histórico de suas contribuições e os pontos recebidos.</p>
+              <span className={styles.eyebrow}>ACOMPANHE SUA EVOLUÇÃO</span>
+              <h2>Extrato Auditável de Descartes Realizados</h2>
             </div>
-
-            <div className="filtros3">
-              <select>
-                <option>Todos os Períodos</option>
-                <option>Últimos 30 dias</option>
-                <option>Últimos 90 dias</option>
-              </select>
-              <button>↓ Baixar Relatório</button>
-            </div>
+            <button className={styles.secondaryButton}>Baixar relatório PDF ↓</button>
           </div>
 
-          <div className="tabela3">
-            <table>
+          <div className={styles.tableContainer}>
+            <table className={styles.table}>
               <thead>
                 <tr>
                   <th>Data</th>
-                  <th>Cooperativa / Receptor</th>
-                  <th>Material Descartado</th>
-                  <th>Certificação / Validação</th>
-                  <th>Créditos</th>
-                  <th>Comprovante</th>
+                  <th>Categoria / Comprovante</th>
+                  <th>Local de descarte</th>
+                  <th>Pontos ganhos</th>
+                  <th>Status</th>
                 </tr>
               </thead>
-
               <tbody>
-                {descartes.map((item) => (
+                {atividades.map((item) => (
                   <tr key={item[0]}>
                     <td>{item[0]}</td>
                     <td>♻ {item[1]}</td>
-                    <td><span className="material3">{item[2]}</span></td>
-                    <td className="validacao3">✓ {item[3]}</td>
-                    <td className="pontos3">{item[4]} pts</td>
-                    <td><button className="comprovante3">▤</button></td>
+                    <td>{item[2]}</td>
+                    <td className={styles.positive}>{item[3]} pts</td>
+                    <td><span className={styles.status}>Concluído</span></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-
-          <div className="paginacao3">
-            <span>Mostrando 4 de 12 descartes registrados</span>
-            <div>
-              <button>Anterior</button>
-              <button className="ativo3">1</button>
-              <button>Próximo</button>
-            </div>
-          </div>
         </section>
 
-        <section className="condominio3">
-          <span className="icone-condominio3">♻</span>
+        <section className={styles.invitation}>
+          <span>🌱</span>
           <div>
             <h3>Tem um condomínio ou empresa em Pinheiros?</h3>
             <p>
-              Conecte seu estabelecimento à rede EcoLoop e acompanhe
-              os resultados ambientais da sua comunidade.
+              Convide sua comunidade para participar do EcoLoop e
+              fortalecer a sustentabilidade na sua região.
             </p>
           </div>
-          <button className="verde3">Adicionar Condomínio</button>
+          <button>Ativar EcoCondomínio</button>
         </section>
-
       </main>
 
-      <footer className="footer3">
-        <div>
-          <h3>EcoLoop</h3>
-          <p>
-            Plataforma digital para sustentabilidade colaborativa,
-            valorizando iniciativas ecológicas e incentivando a economia circular.
-          </p>
-          <span>🌱 Consumo consciente</span>
+      <footer className={styles.footer}>
+        <div className={styles.footerBrand}>
+          <strong>♻ EcoLoop</strong>
+          <p>Pequenas atitudes, grandes transformações.</p>
         </div>
 
         <div>
-          <h4>Fontes de Resíduos</h4>
-          <a href="#impacto3">Plásticos e Papelões</a>
-          <a href="#impacto3">Metais e Eletrônicos</a>
-          <a href="#impacto3">Papéis e Celulose</a>
-          <a href="#impacto3">Óleos e Resíduos</a>
+          <h4>Sobre nós</h4>
+          <a href="#">Nossa história</a>
+          <a href="#">Como funciona</a>
+          <a href="#">Sustentabilidade</a>
         </div>
 
         <div>
-          <h4>Cooperativas & Rede</h4>
-          <a href="#ranking3">Associações de Catadores</a>
-          <a href="#ranking3">Cooperativas Parceiras</a>
-          <a href="#ranking3">Centros de Reciclagem</a>
-          <a href="#ranking3">Pontos de Coleta</a>
+          <h4>Recursos</h4>
+          <a href="#">Pontos de coleta</a>
+          <a href="#">Guia de descarte</a>
+          <a href="#">Cooperativas</a>
         </div>
 
         <div>
-          <h4>Boletim Ambiental</h4>
-          <p>Receba novidades e dicas para um futuro mais sustentável.</p>
-          <div className="newsletter3">
-            <input type="email" placeholder="Seu melhor e-mail" />
-            <button>➜</button>
-          </div>
-        </div>
-
-        <div className="final3">
-          <span>© 2026 Plataforma EcoLoop. Todos os direitos reservados.</span>
-          <span>Privacidade · Termos de Uso · Acessibilidade</span>
+          <h4>Comunidade</h4>
+          <a href="#">Parceiros</a>
+          <a href="#">Projetos sociais</a>
+          <a href="#">Contato</a>
         </div>
       </footer>
-
     </div>
-  );
+  )
 }
+
+export default Impacto
