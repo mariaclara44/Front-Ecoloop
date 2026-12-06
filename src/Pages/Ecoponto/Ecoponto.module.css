@@ -4,6 +4,11 @@
 	margin: 0 auto;
 	padding: 48px 0 64px;
 	color: #18342b;
+	font-family: var(--sans);
+}
+
+.pagina * {
+	font-family: var(--sans);
 }
 
 .introducao {
@@ -20,7 +25,10 @@
 .introducao h1 {
 	margin: 0;
 	font-size: 34px;
+	font-family: var(--sans);
+	font-weight: 800;
 	line-height: 1.15;
+	letter-spacing: -2px;
 }
 
 .introducao > p:last-child {
@@ -143,10 +151,6 @@
 		padding-top: 32px;
 	}
 
-	.introducao h1 {
-		font-size: 28px;
-	}
-
 	.busca,
 	.lista {
 		grid-template-columns: 1fr;
@@ -154,5 +158,43 @@
 
 	.contagem {
 		margin-bottom: 0;
+	}
+}
+
+.pagina {
+	font-size: 14px;
+}
+
+.pagina h1 {
+	font-size: clamp(36px, 4vw, 54px) !important;
+}
+
+.pagina h2 {
+	font-size: clamp(28px, 3vw, 38px) !important;
+}
+
+.pagina h3 {
+	font-size: clamp(17px, 1.8vw, 21px) !important;
+}
+
+.pagina p:not([aria-hidden="true"]) {
+	font-size: 14px !important;
+}
+
+.pagina small {
+	font-size: 10px !important;
+}
+
+@media (max-width: 700px) {
+	.pagina h1 {
+		font-size: clamp(28px, 9vw, 35px) !important;
+	}
+
+	.pagina h2 {
+		font-size: 29px !important;
+	}
+
+	.pagina h3 {
+		font-size: 17px !important;
 	}
 }
