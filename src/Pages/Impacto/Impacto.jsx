@@ -35,6 +35,7 @@ const indicadores = [
     icone: '📦',
   },
 ]
+import "./Impacto.module.css";
 
 const recompensas = [
   {
@@ -106,6 +107,17 @@ function Impacto() {
         <section className={styles.welcome}>
           <div className={styles.profile}>
             <div className={styles.profilePhoto}>👩🏻</div>
+export function Impacto() {
+  return (
+    <div className="pagina3">
+      <main className="conteudo3">
+        <section className="perfil3">
+          <div className="perfil-info3">
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150"
+              alt="Foto do perfil"
+            />
+
             <div>
               <span className={styles.eyebrow}>BEM-VINDA DE VOLTA!</span>
               <h1>Olá, Clara Mendes!</h1>
@@ -154,6 +166,46 @@ function Impacto() {
                 <small className={styles.metricFooter}>↗ Ver detalhes</small>
               </article>
             ))}
+          <div className="metricas3">
+            <div className="metrica3">
+              <div className="metrica-topo3">
+                <p>Créditos Verdes Acumulados</p>
+                <p>♻</p>
+              </div>
+              <h3>1.450 <small>EcoPontos</small></h3>
+              <p>Pontuação acumulada por suas ações sustentáveis.</p>
+              <strong>↗ Impacto positivo</strong>
+            </div>
+
+            <div className="metrica3">
+              <div className="metrica-topo3">
+                <p>CO₂ Mitigado</p>
+                <p>♻</p>
+              </div>
+              <h3>428 <small>kg CO₂</small></h3>
+              <p>Emissões evitadas por meio de boas práticas ambientais.</p>
+              <strong>↗ Impacto positivo</strong>
+            </div>
+
+            <div className="metrica3">
+              <div className="metrica-topo3">
+                <p>Óleo de Reuso</p>
+                <p>♻</p>
+              </div>
+              <h3>184,5 <small>kg</small></h3>
+              <p>Material coletado para reaproveitamento.</p>
+              <strong>↗ Impacto positivo</strong>
+            </div>
+
+            <div className="metrica3">
+              <div className="metrica-topo3">
+                <p>Resíduos Reciclados</p>
+                <p>♻</p>
+              </div>
+              <h3>3.200 <small>Litros</small></h3>
+              <p>Materiais encaminhados para reciclagem.</p>
+              <strong>↗ Impacto positivo</strong>
+            </div>
           </div>
         </section>
 
@@ -215,6 +267,25 @@ function Impacto() {
               </div>
             ))}
           </aside>
+            <p>Ranking baseado nas contribuições sustentáveis da comunidade.</p>
+
+            <div className="ranking-item3">
+              <span>🏅 Jardim</span>
+              <strong>1.450 pts</strong>
+            </div>
+            <div className="ranking-item3">
+              <span>🏅 Centro</span>
+              <strong>1.300 pts</strong>
+            </div>
+            <div className="ranking-item3">
+              <span>🏅 Vila Nova</span>
+              <strong>1.100 pts</strong>
+            </div>
+            <div className="ranking-item3">
+              <span>🏅 Vila Verde</span>
+              <strong>980 pts</strong>
+            </div>
+          </div>
         </section>
 
         <section className={styles.section}>
@@ -297,3 +368,4 @@ function Impacto() {
 }
 
 export default Impacto
+export default Impacto;
