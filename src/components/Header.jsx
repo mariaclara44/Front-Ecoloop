@@ -24,10 +24,6 @@ export function Header() {
           </Link>
 
           <nav className={`${styles.menu} ${menuAberto ? styles['menu-aberto'] : ''}`} aria-label="Navegação principal">
-            <NavLink to="/ecoponto" className={({ isActive }) => `${styles['menu-link']} ${isActive ? styles.ativo : ''}`} onClick={() => setMenuAberto(false)}>
-              <b>Pontos</b>
-              <small>/ Hub Coleta</small>
-            </NavLink>
             <NavLink to="/guia" className={({ isActive }) => `${styles['menu-link']} ${isActive ? styles.ativo : ''}`} onClick={() => setMenuAberto(false)}>
               <b>Guia de</b>
               <small>Descarte</small>
