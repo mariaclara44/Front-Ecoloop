@@ -8,6 +8,8 @@ import { CadastroEcoponto } from './Pages/Cadastro/Cadastro';
 import { Ecoponto } from './Pages/Ecoponto/Ecoponto';
 import { Guia } from './Pages/Guia/Guia';
 import Impacto from './Pages/Impacto/Impacto';
+import EcoCondominio from './Pages/EcoCondominio/EcoCondominio';
+import Parceiros from './Pages/Parceiros/Parceiros';
 
 function App() {
   return (
@@ -19,6 +21,8 @@ function App() {
         <Route path="/ecoponto" element={<Ecoponto />} />
         <Route path="/guia" element={<Guia />} />
         <Route path="/impacto" element={<Impacto />} />
+        <Route path="/ecocondominio" element={<EcoCondominio />} />
+        <Route path="/parceiros" element={<Parceiros />} />
       </Routes>
       <Footer />
     </BrowserRouter>
