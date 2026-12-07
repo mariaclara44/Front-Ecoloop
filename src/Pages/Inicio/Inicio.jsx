@@ -56,6 +56,22 @@ function Inicio() {
     const [categoriasApi, setCategoriasApi] = useState([]);
     const [carregando, setCarregando] = useState(false);
     const [mensagem, setMensagem] = useState('');
+    const [detalhesCooperativaAbertos, setDetalhesCooperativaAbertos] = useState(false);
+
+    useEffect(() => {
+        if (!detalhesCooperativaAbertos) return undefined;
+
+        const fecharComEscape = (event) => {
+            if (event.key === 'Escape') setDetalhesCooperativaAbertos(false);
+        };
+
+        document.addEventListener('keydown', fecharComEscape);
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.removeEventListener('keydown', fecharComEscape);
+            document.body.style.overflow = '';
+        };
+    }, [detalhesCooperativaAbertos]);
 
     useEffect(() => {
         let ativo = true;
@@ -208,7 +224,7 @@ function Inicio() {
                             <p className={styles.rotasSelo}>ROTAS DE DESCARTE RESPONSÁVEL</p>
                             <h2>O que você precisa destinar hoje?</h2>
                         </div>
-                        <a href="#guia" className={styles.manualLink}>Acessar manual completo de descontaminação →</a>
+                        <Link to="/guia" className={styles.manualLink}>Acessar manual completo de descontaminação →</Link>
                     </div>
 
                     <div className={styles.rotasGrid}>
@@ -216,42 +232,42 @@ function Inicio() {
                             <b className={styles.rotaIcone}>▣</b>
                             <div className={styles.rotaTituloLinha}><h3>Eletrônicos &amp; E-lixo</h3><small className={styles.tagVerde}>Rastreável</small></div>
                             <p>Computadores obsoletos, fiações de cobre, monitores, periféricos e telefones fora de uso. Recuperação de metais nobres e contenção de componentes tóxicos.</p>
-                            <Link to="/ecoponto?material=eletronicos">32 Pontos Coletando <b>›</b></Link>
+                            <Link to="/ecoponto?material=eletronicos-e-ti">32 Pontos Coletando <b>›</b></Link>
                         </article>
 
                         <article className={styles.rotaCard}>
                             <b className={styles.rotaIcone}>♨</b>
                             <div className={styles.rotaTituloLinha}><h3>Óleo Vegetal Usado</h3><small className={styles.tagVerde}>Biodiesel</small></div>
                             <p>Óleos de fritura residencial ou comercial filtrados e engarrafados em PET. Cada litro recolhido impede a poluição de até 25.000 litros d&apos;água.</p>
-                            <a href="#oleo">64 Cooperativas de Sabão/Biodiesel <b>›</b></a>
+                            <Link to="/ecoponto?material=oleo-vegetal-usado">64 Cooperativas de Sabão/Biodiesel <b>›</b></Link>
                         </article>
 
                         <article className={styles.rotaCard}>
                             <b className={styles.rotaIcone}>♙</b>
                             <div className={styles.rotaTituloLinha}><h3>Vidros &amp; Garrafas</h3><small className={styles.tagVermelha}>Manejo Seguro</small></div>
                             <p>Potes, copos partidos e recipientes de conservas. Embalagem correta para evitar cortes em catadores e 100% de infinitude no ciclo de fusão do vidro.</p>
-                            <a href="#vidros">41 Ecopontos Dedicados <b>›</b></a>
+                            <Link to="/ecoponto?material=vidros-e-garrafas">41 Ecopontos Dedicados <b>›</b></Link>
                         </article>
 
                         <article className={styles.rotaCard}>
                             <b className={styles.rotaIcone}>▣</b>
                             <div className={styles.rotaTituloLinha}><h3>Baterias &amp; Pilhas</h3><small className={styles.tagVerde}>Metais Pesados</small></div>
                             <p>Pilhas alcalinas, baterias recarregáveis e neutro sem união: descarte estritamente neutro sem oxidação do lençol freático por chumbo e cádmio.</p>
-                            <a href="#pilhas">78 Coletores Farmacêuticos &amp; Varejo <b>›</b></a>
+                            <Link to="/ecoponto?material=baterias-e-pilhas">78 Coletores Farmacêuticos &amp; Varejo <b>›</b></Link>
                         </article>
 
                         <article className={styles.rotaCard}>
                             <b className={styles.rotaIcone}>♻</b>
                             <div className={styles.rotaTituloLinha}><h3>Plásticos &amp; Embalagens</h3><small className={styles.tagAmarela}>Alta Demanda</small></div>
                             <p>Polietileno (PEAD), PET, caixas Tetra Pak multicamadas e filmes transparentes. Base fundamental de cadeia circular e logística reversa comunitária.</p>
-                            <a href="#plasticos">Todos os Ecopontos (142) <b>›</b></a>
+                            <Link to="/ecoponto?material=papeis-e-plasticos">Todos os Ecopontos (142) <b>›</b></Link>
                         </article>
 
                         <article className={styles.rotaCard}>
                             <b className={styles.rotaIcone}>⌑</b>
                             <div className={styles.rotaTituloLinha}><h3>Orgânicos &amp; Compostagem</h3><small className={styles.tagVerde}>Hortas Urbanas</small></div>
                             <p>Cascas de frutas, restos vegetais e borra de café encaminhados para minhocários e compostagem comunitária e compostagem em hortas de bairros periféricos.</p>
-                            <a href="#organicos">19 Pontos &amp; Pátios Municipais <b>›</b></a>
+                            <Link to="/guia?categoria=organicos">19 Pontos &amp; Pátios Municipais <b>›</b></Link>
                         </article>
                     </div>
                 </section>
@@ -335,7 +351,7 @@ function Inicio() {
 
                         <div className={styles.cooperativaAcoes}>
                             <a className={styles.botaoComoChegar} href="https://www.openstreetmap.org/directions?to=-23.5648%2C-46.6915" target="_blank" rel="noreferrer">◈ Como Chegar</a>
-                            <a className={styles.botaoDetalhes} href="#detalhes">Detalhes</a>
+                            <button className={styles.botaoDetalhes} type="button" onClick={() => setDetalhesCooperativaAbertos(true)}>Detalhes</button>
                         </div>
                     </article>
                 </section>
@@ -428,10 +444,40 @@ function Inicio() {
 
                     <div className={styles.acaoColetiva}>
                         <div><p>AÇÃO COLETIVA IMEDIATA</p><h2>Tem um eletrônico quebrado parado no armário?</h2><small>Descubra qual ecoponto parceiro está com campanha de recolhimento de componentes de computadores e esta semana com bônus verde.</small></div>
-                        <div className={styles.acaoBotoes}><Link to="/ecoponto?material=eletronicos">⌕ Ver Ecopontos de E-lixo</Link><a href="#preparar">Como Preparar</a></div>
+                        <div className={styles.acaoBotoes}><Link to="/ecoponto?material=eletronicos">⌕ Ver Ecopontos de E-lixo</Link><Link to="/guia">Como Preparar</Link></div>
                     </div>
                 </section>
             </main>
+            {detalhesCooperativaAbertos && (
+                <div
+                    className={styles.detalhesOverlay}
+                    onMouseDown={(event) => {
+                        if (event.target === event.currentTarget) setDetalhesCooperativaAbertos(false);
+                    }}
+                >
+                    <section className={styles.detalhesModal} role="dialog" aria-modal="true" aria-labelledby="detalhes-cooperativa-titulo">
+                        <button
+                            className={styles.detalhesFechar}
+                            type="button"
+                            aria-label="Fechar detalhes da cooperativa"
+                            autoFocus
+                            onClick={() => setDetalhesCooperativaAbertos(false)}
+                        >
+                            ×
+                        </button>
+                        <span className={styles.cooperativaDestaque}>COOPERATIVA EM DESTAQUE</span>
+                        <h2 id="detalhes-cooperativa-titulo">Coop Recicla Viver Brasil</h2>
+                        <p className={styles.detalhesDescricao}>Ponto parceiro para recebimento de materiais recicláveis e eletrônicos.</p>
+                        <dl className={styles.detalhesLista}>
+                            <div><dt>Endereço</dt><dd>Av. das Nações Unidas, 1420 - Pinheiros, SP</dd></div>
+                            <div><dt>Horário de atendimento</dt><dd>Segunda a sexta, das 07h30 às 18h00; sábados até 13h00</dd></div>
+                            <div><dt>Capacidade atual</dt><dd>62% · recebendo normalmente</dd></div>
+                            <div><dt>Materiais em destaque</dt><dd>PET branco e cristal, papelão ondulado e alumínio prensado</dd></div>
+                        </dl>
+                        <a className={styles.detalhesRota} href="https://www.openstreetmap.org/directions?to=-23.5648%2C-46.6915" target="_blank" rel="noreferrer">Abrir rota no mapa ↗</a>
+                    </section>
+                </div>
+            )}
         </div>
     );
 }

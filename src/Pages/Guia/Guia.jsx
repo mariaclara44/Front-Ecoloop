@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { apiGet } from "../../services/api";
 import styles from "./Guia.module.css";
 
@@ -170,8 +170,12 @@ function Card({ m, onAcao }) {
 }
 
 export function Guia() {
+  const [searchParams] = useSearchParams();
+  const categoriaInicial = searchParams.get("categoria");
   const [busca, setBusca] = useState("");
-  const [categoria, setCategoria] = useState("todos");
+  const [categoria, setCategoria] = useState(() =>
+    CATEGORIAS.some((item) => item.id === categoriaInicial) ? categoriaInicial : "todos"
+  );
   const [aberta, setAberta] = useState(null);
   const [categoriasApi, setCategoriasApi] = useState([]);
   const navigate = useNavigate();

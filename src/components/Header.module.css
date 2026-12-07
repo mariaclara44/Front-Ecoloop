@@ -147,6 +147,24 @@
   font-size: 10px;
 }
 
+.campo-busca button {
+  width: 24px;
+  height: 30px;
+  flex: 0 0 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #53665b;
+  cursor: pointer;
+}
+
+.campo-busca button b {
+  font-size: 18px;
+  line-height: 1;
+}
+
 .btn-principal {
   height: 42px;
   min-width: 130px;

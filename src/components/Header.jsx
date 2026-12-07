@@ -1,9 +1,17 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import styles from './Header.module.css';
 
 export function Header() {
   const [menuAberto, setMenuAberto] = useState(false);
+  const [termoBusca, setTermoBusca] = useState('');
+  const navigate = useNavigate();
+
+  function buscar(event) {
+    event.preventDefault();
+    const termo = termoBusca.trim();
+    if (termo) navigate(`/ecoponto?busca=${encodeURIComponent(termo)}`);
+  }
 
   return (
     <header className={styles.header}>
@@ -32,7 +40,7 @@ export function Header() {
               <b>Para</b>
               <small>Cooperativas</small>
             </NavLink>
-            <NavLink to="/cadastro" className={({ isActive }) => `${styles['menu-link']} ${styles['link-com-selo']} ${isActive ? styles.ativo : ''}`} onClick={() => setMenuAberto(false)}>
+            <NavLink to="/parceiros" className={({ isActive }) => `${styles['menu-link']} ${styles['link-com-selo']} ${isActive ? styles.ativo : ''}`} onClick={() => setMenuAberto(false)}>
               <b>Parceiros</b>
               <small className={styles['selo-novo']}>Beta</small>
             </NavLink>
@@ -40,10 +48,16 @@ export function Header() {
         </div>
 
         <div className={styles['header-direita']}>
-          <label className={styles['campo-busca']}>
-            <b aria-hidden="true">⌕</b>
-            <input type="search" placeholder="Buscar CEP, material..." aria-label="Buscar CEP ou material" />
-          </label>
+          <form className={styles['campo-busca']} role="search" onSubmit={buscar}>
+            <input
+              type="search"
+              value={termoBusca}
+              onChange={(event) => setTermoBusca(event.target.value)}
+              placeholder="Buscar ponto ou material..."
+              aria-label="Buscar ponto ou material"
+            />
+            <button type="submit" aria-label="Buscar"><b aria-hidden="true">⌕</b></button>
+          </form>
 
           <Link to="/cadastro" className={styles['btn-principal']}>
             <b aria-hidden="true">＋</b>

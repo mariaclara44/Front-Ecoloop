@@ -768,15 +768,20 @@
     gap: 8px;
 }
 
-.cooperativaAcoes a {
+.cooperativaAcoes a,
+.cooperativaAcoes button {
     height: 42px;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0 10px;
+    border: 0;
     border-radius: 7px;
+    font-family: inherit;
     font-size: 10px;
     font-weight: 800;
     text-decoration: none;
+    cursor: pointer;
 }
 
 .botaoComoChegar {
@@ -788,6 +793,103 @@
     background: #fff;
     color: #263044;
     box-shadow: inset 0 0 0 1px #edf0ed;
+}
+
+.detalhesOverlay {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(15, 35, 25, .58);
+}
+
+.detalhesModal {
+    width: min(520px, 100%);
+    max-height: min(90vh, 700px);
+    position: relative;
+    overflow: auto;
+    padding: 30px;
+    border: 1px solid #dce9df;
+    border-top: 5px solid #087443;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .22);
+    text-align: left;
+}
+
+.detalhesFechar {
+    width: 36px;
+    height: 36px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: #eef5ef;
+    color: #355643;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.detalhesModal h2 {
+    margin: 8px 40px 8px 0;
+    color: #20372a;
+    font-size: 23px;
+}
+
+.detalhesDescricao {
+    margin: 0 0 20px;
+    color: #748078;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.detalhesLista {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.detalhesLista div {
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edf1ed;
+}
+
+.detalhesLista dt {
+    margin-bottom: 4px;
+    color: #087443;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.detalhesLista dd {
+    margin: 0;
+    color: #3f4942;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.detalhesRota {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 0 14px;
+    border-radius: 6px;
+    background: #087443;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.detalhesRota:hover {
+    background: #075b3b;
 }
 
 .processoSection {
