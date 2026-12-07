@@ -159,6 +159,37 @@
   outline: 3px solid rgba(8, 116, 67, .12);
 }
 
+.cepLookup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.cepButton {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 5px;
+  background: #05603a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cepButton:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.cepErro {
+  margin: 0;
+  color: #a32020;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
 .materials {
   display: flex;
   flex-wrap: wrap;

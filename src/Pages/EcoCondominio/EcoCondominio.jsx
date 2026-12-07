@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { BuscaCep } from '../../components/BuscaCep'
 import styles from './EcoCondominio.module.css'
 
 const MATERIAIS = [
@@ -15,6 +16,26 @@ const MATERIAIS = [
 function EcoCondominio() {
   const [materiais, setMateriais] = useState([])
   const [validado, setValidado] = useState(false)
+  const [endereco, setEndereco] = useState({
+    cep: '',
+    endereco: '',
+    bairro: '',
+    cidade: '',
+  })
+
+  function preencherEndereco(dados) {
+    setEndereco((atual) => ({
+      cep: dados.cep,
+      endereco: dados.logradouro || atual.endereco,
+      bairro: dados.bairro || atual.bairro,
+      cidade: [dados.cidade, dados.uf].filter(Boolean).join(', ') || atual.cidade,
+    }))
+  }
+
+  function atualizarEndereco(event) {
+    const { name, value } = event.target
+    setEndereco((atual) => ({ ...atual, [name]: value }))
+  }
 
   function alternarMaterial(material) {
     setMateriais((selecionados) => selecionados.includes(material)
@@ -60,17 +81,29 @@ function EcoCondominio() {
                 <span>Quantidade de unidades <b>*</b></span>
                 <input name="unidades" type="number" min="1" inputMode="numeric" placeholder="Ex.: 120" required />
               </label>
+              <label className={styles.field}>
+                <span id="cep-condominio">CEP</span>
+                <BuscaCep
+                  value={endereco.cep}
+                  onChange={(cep) => setEndereco((atual) => ({ ...atual, cep }))}
+                  onAddressFound={preencherEndereco}
+                  labelId="cep-condominio"
+                  containerClassName={styles.cepLookup}
+                  buttonClassName={styles.cepButton}
+                  errorClassName={styles.cepErro}
+                />
+              </label>
               <label className={`${styles.field} ${styles.fieldWide}`}>
                 <span>Endereço <b>*</b></span>
-                <input name="endereco" autoComplete="street-address" placeholder="Rua, número e complemento" required />
+                <input name="endereco" autoComplete="street-address" placeholder="Rua, número e complemento" value={endereco.endereco} onChange={atualizarEndereco} required />
               </label>
               <label className={styles.field}>
                 <span>Bairro <b>*</b></span>
-                <input name="bairro" autoComplete="address-level3" placeholder="Bairro" required />
+                <input name="bairro" autoComplete="address-level3" placeholder="Bairro" value={endereco.bairro} onChange={atualizarEndereco} required />
               </label>
               <label className={styles.field}>
                 <span>Cidade e estado <b>*</b></span>
-                <input name="cidade" autoComplete="address-level2" placeholder="Ex.: Valinhos, SP" required />
+                <input name="cidade" autoComplete="address-level2" placeholder="Ex.: Valinhos, SP" value={endereco.cidade} onChange={atualizarEndereco} required />
               </label>
             </div>
           </section>

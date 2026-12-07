@@ -1,9 +1,30 @@
 import { useState } from "react";
+import { BuscaCep } from "../../components/BuscaCep";
 import styles from "./Cadastro.module.css";
 
 export function CadastroEcoponto() {
   const [tipoEntidade, setTipoEntidade] = useState("cooperativa");
   const [materiais, setMateriais] = useState(["Plastico", "Papel", "Vidro", "Metal"]);
+  const [endereco, setEndereco] = useState({
+    cep: "",
+    logradouro: "",
+    bairro: "",
+    cidade: "",
+  });
+
+  const preencherEndereco = (dados) => {
+    setEndereco((atual) => ({
+      cep: dados.cep,
+      logradouro: dados.logradouro || atual.logradouro,
+      bairro: dados.bairro || atual.bairro,
+      cidade: [dados.cidade, dados.uf].filter(Boolean).join(" - ") || atual.cidade,
+    }));
+  };
+
+  const atualizarEndereco = (event) => {
+    const { name, value } = event.target;
+    setEndereco((atual) => ({ ...atual, [name]: value }));
+  };
 
   const alternarMaterial = (material) => {
     setMateriais((atuais) =>
@@ -118,14 +139,18 @@ export function CadastroEcoponto() {
               <div className={styles.gradeCampos}>
                 <div className={`${styles.campo} ${styles.campoCep}`}>
                   <p id="rotulo-cep">CEP da Central</p>
-                  <div className={styles.cep}>
-                    <input name="cep" aria-labelledby="rotulo-cep" placeholder="00000-000" />
-                    <button type="button">Buscar</button>
-                  </div>
+                  <BuscaCep
+                    value={endereco.cep}
+                    onChange={(cep) => setEndereco((atual) => ({ ...atual, cep }))}
+                    onAddressFound={preencherEndereco}
+                    labelId="rotulo-cep"
+                    containerClassName={styles.cep}
+                    errorClassName={styles.cepErro}
+                  />
                 </div>
                 <div className={styles.campo}>
                   <p id="rotulo-logradouro">Logradouro (Rua / Avenida)</p>
-                  <input name="logradouro" aria-labelledby="rotulo-logradouro" placeholder="Nome da rua" />
+                  <input name="logradouro" aria-labelledby="rotulo-logradouro" autoComplete="address-line1" placeholder="Nome da rua" value={endereco.logradouro} onChange={atualizarEndereco} />
                 </div>
                 <div className={styles.campo}>
                   <p id="rotulo-numero">Número</p>
@@ -133,11 +158,11 @@ export function CadastroEcoponto() {
                 </div>
                 <div className={styles.campo}>
                   <p id="rotulo-bairro">Bairro</p>
-                  <input name="bairro" aria-labelledby="rotulo-bairro" placeholder="Bairro" />
+                  <input name="bairro" aria-labelledby="rotulo-bairro" autoComplete="address-level3" placeholder="Bairro" value={endereco.bairro} onChange={atualizarEndereco} />
                 </div>
                 <div className={styles.campo}>
                   <p id="rotulo-cidade">Cidade / UF</p>
-                  <input name="cidade" aria-labelledby="rotulo-cidade" placeholder="Cidade - UF" />
+                  <input name="cidade" aria-labelledby="rotulo-cidade" autoComplete="address-level2" placeholder="Cidade - UF" value={endereco.cidade} onChange={atualizarEndereco} />
                 </div>
                 <div className={`${styles.campo} ${styles.campoInteiro}`}>
                   <p id="rotulo-referencia">Ponto de Referência / Portão de Entrada de Caminhões</p>
