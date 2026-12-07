@@ -2,7 +2,7 @@
   width: 100%;
   background: #f1f3ef;
   color: #657068;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--sans);
 }
 
 .footerContainer {

@@ -3,7 +3,7 @@
   height: 80px;
   background: #fff;
   box-shadow: 0 2px 12px rgba(25, 58, 40, 0.08);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--sans);
   position: sticky;
   top: 0;
   z-index: 10;

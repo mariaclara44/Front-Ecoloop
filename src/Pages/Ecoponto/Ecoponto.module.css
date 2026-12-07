@@ -5,136 +5,157 @@
 	color: #18342b;
 }
 
-.introducao {
-	margin-bottom: 30px;
+.mapPage {
+  width: min(100%, 1440px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 32px 40px;
+  background: #faf8ff;
+  color: #131b2e;
+  text-align: left;
 }
 
-.selo {
-	margin: 0 0 10px;
-	color: #087b49;
-	font-size: 11px;
-	font-weight: 800;
+.suggestionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #add58f;
+  color: #002113;
 }
 
-.introducao h1 {
-	margin: 0;
-	font-size: 34px;
-	line-height: 1.15;
+.suggestionContent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.introducao > p:last-child {
-	margin: 10px 0 0;
-	color: #65756c;
-	font-size: 15px;
+.suggestionContent p,
+.suggestionNote {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.busca {
-	display: grid;
-	grid-template-columns: minmax(220px, 1fr) minmax(200px, 0.7fr) auto;
-	align-items: end;
-	gap: 16px;
-	padding: 18px 0 22px;
-	border-top: 1px solid #dfe9e2;
-	border-bottom: 1px solid #dfe9e2;
+.suggestionContent strong {
+  font-weight: 700;
 }
 
-.busca label {
-	display: grid;
-	gap: 7px;
-	color: #40574b;
-	font-size: 12px;
-	font-weight: 700;
+.suggestionIcon {
+  color: #006c49;
+  font-size: 19px !important;
 }
 
-.busca input,
-.busca select {
-	width: 100%;
-	min-height: 42px;
-	padding: 0 12px;
-	border: 1px solid #cbd9cf;
-	border-radius: 5px;
-	background: #fff;
-	color: #18342b;
-	font: inherit;
+.suggestionNote {
+  color: #28523a;
+  text-align: right;
 }
 
-.busca input:focus,
-.busca select:focus {
-	outline: 2px solid #087b49;
-	outline-offset: 2px;
+.searchDeck {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid #e8eee8;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-.contagem {
-	margin: 0 0 12px;
-	color: #65756c;
-	font-size: 12px;
-	white-space: nowrap;
+.searchRow {
+  display: grid;
+  grid-template-columns: minmax(250px, 1fr) minmax(145px, 190px) auto;
+  align-items: end;
+  gap: 12px;
 }
 
-.lista {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 1px 24px;
+.locationField,
+.filterSelect {
+  display: grid;
+  gap: 7px;
+  color: #3f4942;
+  font-size: 12px;
+  font-weight: 700;
 }
 
-.ponto {
-	padding: 22px 0;
-	border-bottom: 1px solid #e3ebe5;
+.locationField > p,
+.filterSelect > p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
 }
 
-.pontoCabecalho {
-	display: flex;
-	align-items: flex-start;
-	gap: 13px;
+.locationControls {
+  display: flex;
+  min-width: 0;
+  gap: 8px;
 }
 
-.icone {
-	display: grid;
-	flex: 0 0 38px;
-	width: 38px;
-	height: 38px;
-	place-items: center;
-	border-radius: 50%;
-	background: #e6f4ea;
-	color: #087b49;
-	font-size: 21px;
+.locationControls input,
+.filterSelect select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e0e7e1;
+  border-radius: 8px;
+  background: #f8f8f8;
+  color: #131b2e;
+  font-family: inherit;
+  font-size: 13px;
 }
 
-.ponto h2 {
-	margin: 1px 0 5px;
-	font-size: 16px;
+.locationControls input:focus,
+.filterSelect select:focus {
+  border-color: #087b49;
+  outline: 3px solid rgba(8, 123, 73, 0.12);
 }
 
-.pontoCabecalho p,
-.horario {
-	margin: 0;
-	color: #65756c;
-	font-size: 12px;
+.locationButton {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dfe9e2;
+  border-radius: 8px;
+  background: #fff;
+  color: #006c49;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.horario {
-	margin: 14px 0 12px 51px;
+.locationButton p {
+  margin: 0;
+  font-size: 17px;
 }
 
-.materiais {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 7px;
-	margin-left: 51px;
+.resultMetric {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #f8f8f8;
+  white-space: nowrap;
 }
 
-.materiais span {
-	padding: 5px 8px;
-	border: 1px solid #d7e6da;
-	border-radius: 4px;
-	color: #286246;
-	font-size: 11px;
+.resultMetric p {
+  margin: 0;
+  color: #131b2e;
+  font-size: 12px;
 }
 
-.vazio {
-	grid-column: 1 / -1;
-	padding: 28px 0;
-	color: #65756c;
+.resultMetric strong {
+  font-size: 15px;
 }
 
 @media (max-width: 700px) {
@@ -142,16 +163,15 @@
 		padding: 32px 0 24px;
 	}
 
-	.introducao h1 {
-		font-size: 28px;
-	}
+  .guidanceCard {
+    min-height: 190px;
+  }
 
-	.busca,
-	.lista {
-		grid-template-columns: 1fr;
-	}
+  .mapHeader {
+    align-items: flex-start;
+  }
 
-	.contagem {
-		margin-bottom: 0;
-	}
+  .selectedPoint {
+    max-width: calc(100% - 62px);
+  }
 }
