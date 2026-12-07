@@ -16,6 +16,10 @@ export async function apiGet(path) {
   } catch {
     throw new Error('Não foi possível conectar à API Ecoloop. Verifique sua conexão e tente novamente.');
   }
+export async function apiGet(path) {
+  const response = await fetch(path, {
+    headers: { Accept: 'application/json' },
+  });
 
   const contentType = response.headers.get('content-type') || '';
   const payload = contentType.includes('application/json')
@@ -26,6 +30,9 @@ export async function apiGet(path) {
       ? payload.erro || payload.message
       : '';
     throw new Error(mensagem || `Não foi possível consultar a API (${response.status}).`);
+    throw new Error(response.status === 401 || response.status === 403
+      ? 'A API não autorizou a solicitação. Verifique a configuração server-side da chave.'
+      : `Não foi possível consultar a API (${response.status}).`);
   }
 
   return payload;

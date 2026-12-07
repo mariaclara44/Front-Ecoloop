@@ -65,15 +65,44 @@
   grid-template-columns: minmax(280px, 1fr) 190px 110px;
   align-items: end;
   gap: 12px;
+.pagina {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+    padding: 48px 0 32px;
+    color: #18342b;
 }
 
-.locationField,
-.filterSelect {
-  display: grid;
-  gap: 7px;
-  color: #3f4942;
-  font-size: 12px;
-  font-weight: 700;
+.introducao {
+    margin-bottom: 30px;
+}
+
+.selo {
+    margin: 0 0 10px;
+    color: #087b49;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.introducao h1 {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.15;
+}
+
+.introducao > p:last-child {
+    margin: 10px 0 0;
+    color: #65756c;
+    font-size: 15px;
+}
+
+.busca {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(200px, 0.7fr) auto;
+    align-items: end;
+    gap: 16px;
+    padding: 18px 0 22px;
+    border-top: 1px solid #dfe9e2;
+    border-bottom: 1px solid #dfe9e2;
 }
 
 .locationControls {
@@ -94,12 +123,45 @@
   font-family: inherit;
   font-size: 13px;
   box-sizing: border-box;
+.busca label {
+    display: grid;
+    gap: 7px;
+    color: #40574b;
+    font-size: 12px;
+    font-weight: 700;
 }
 
-.locationControls input:focus,
-.filterSelect select:focus {
-  border-color: #087b49;
-  outline: 3px solid rgba(8, 123, 73, 0.12);
+.busca input,
+.busca select {
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    border: 1px solid #cbd9cf;
+    border-radius: 5px;
+    background: #fff;
+    color: #18342b;
+    font: inherit;
+}
+
+.busca input:focus,
+.busca select:focus {
+    border-color: #087b49;
+    outline: 2px solid #087b49;
+    outline-offset: 2px;
+}
+
+.botaoBuscar {
+    min-height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 5px;
+    background: #087b49;
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
 }
 
 .locationButton,
@@ -512,4 +574,136 @@
     bottom: 12px;
     width: auto;
   }
+.botaoBuscar:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.contagem {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #65756c;
+    font-size: 12px;
+}
+
+.lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px 24px;
+}
+
+.ponto {
+    min-width: 0;
+    padding: 22px 0;
+    border-bottom: 1px solid #e3ebe5;
+    text-align: left;
+}
+
+.pontoCabecalho {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.icone {
+    display: grid;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e6f4ea;
+    color: #087b49;
+    font-size: 21px;
+}
+
+.ponto h2 {
+    margin: 1px 0 5px;
+    color: #18342b;
+    font-size: 16px;
+}
+
+.pontoCabecalho p,
+.horario,
+.regras {
+    margin: 0;
+    color: #65756c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.tipo {
+    display: inline-block;
+    margin: 14px 0 0 51px;
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: #edf5e9;
+    color: #32623e;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.horario {
+    margin: 14px 0 8px 51px;
+}
+
+.regras {
+    margin: 0 0 12px 51px;
+}
+
+.materiais {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 12px 0 0 51px;
+}
+
+.materiais span {
+    padding: 5px 8px;
+    border: 1px solid #d7e6da;
+    border-radius: 4px;
+    color: #286246;
+    font-size: 11px;
+}
+
+.rota {
+    display: inline-block;
+    margin: 14px 12px 0 51px;
+    color: #087b49;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rota:hover {
+    text-decoration: underline;
+}
+
+.vazio {
+    grid-column: 1 / -1;
+    padding: 28px 0;
+    color: #65756c;
+}
+
+@media (max-width: 700px) {
+    .pagina {
+        padding: 32px 0 24px;
+    }
+
+    .introducao h1 {
+        font-size: 28px;
+    }
+
+    .busca,
+    .lista {
+        grid-template-columns: 1fr;
+    }
+
+    .tipo,
+    .horario,
+    .regras,
+    .materiais,
+    .rota {
+        margin-left: 51px;
+    }
 }
