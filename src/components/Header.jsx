@@ -19,6 +19,25 @@ export function Header() {
         return () => window.removeEventListener('ecoloop-auth-change', atualizarConta);
     }, []);
 
+          <nav className={`${styles.menu} ${menuAberto ? styles['menu-aberto'] : ''}`} aria-label="Navegação principal">
+            <NavLink to="/guia" className={({ isActive }) => `${styles['menu-link']} ${isActive ? styles.ativo : ''}`} onClick={() => setMenuAberto(false)}>
+              <b>Guia de</b>
+              <small>Descarte</small>
+            </NavLink>
+            <NavLink to="/impacto" className={({ isActive }) => `${styles['menu-link']} ${isActive ? styles.ativo : ''}`} onClick={() => setMenuAberto(false)}>
+              <b>Meu</b>
+              <small>Impacto</small>
+            </NavLink>
+            <NavLink to="/ecoponto" className={({ isActive }) => `${styles['menu-link']} ${isActive ? styles.ativo : ''}`} onClick={() => setMenuAberto(false)}>
+              <b>Para</b>
+              <small>Cooperativas</small>
+            </NavLink>
+            <NavLink to="/parceiros" className={({ isActive }) => `${styles['menu-link']} ${styles['link-com-selo']} ${isActive ? styles.ativo : ''}`} onClick={() => setMenuAberto(false)}>
+              <b>Parceiros</b>
+              <small className={styles['selo-novo']}>Beta</small>
+            </NavLink>
+          </nav>
+        </div>
     function buscar(event) {
         event.preventDefault();
         const termo = termoBusca.trim();
