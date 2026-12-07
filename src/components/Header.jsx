@@ -1,11 +1,23 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import styles from './Header.module.css';
 
 export function Header() {
     const [menuAberto, setMenuAberto] = useState(false);
     const [termoBusca, setTermoBusca] = useState('');
+    const [conta, setConta] = useState(() => sessionStorage.getItem('ecoloop_conta') || '');
+    const [logado, setLogado] = useState(() => Boolean(sessionStorage.getItem('ecoloop_token')));
     const navigate = useNavigate();
+
+    useEffect(() => {
+        function atualizarConta() {
+            setConta(sessionStorage.getItem('ecoloop_conta') || '');
+            setLogado(Boolean(sessionStorage.getItem('ecoloop_token')));
+        }
+
+        window.addEventListener('ecoloop-auth-change', atualizarConta);
+        return () => window.removeEventListener('ecoloop-auth-change', atualizarConta);
+    }, []);
 
     function buscar(event) {
         event.preventDefault();
@@ -32,15 +44,6 @@ export function Header() {
                         className={`${styles.menu} ${menuAberto ? styles['menu-aberto'] : ''}`}
                         aria-label="Navegação principal">
                         <NavLink
-                            to="/ecoponto"
-                            className={({ isActive }) =>
-                                `${styles['menu-link']} ${isActive ? styles.ativo : ''}`
-                            }
-                            onClick={() => setMenuAberto(false)}>
-                            <b>Pontos</b>
-                            <small>/ Hub Coleta</small>
-                        </NavLink>
-                        <NavLink
                             to="/guia"
                             className={({ isActive }) =>
                                 `${styles['menu-link']} ${isActive ? styles.ativo : ''}`
@@ -59,7 +62,7 @@ export function Header() {
                             <small>Impacto</small>
                         </NavLink>
                         <NavLink
-                            to="/cadastro"
+                            to="/parceiros"
                             className={({ isActive }) =>
                                 `${styles['menu-link']} ${isActive ? styles.ativo : ''}`
                             }
@@ -106,15 +109,11 @@ export function Header() {
                         <i className={styles['bolinha-verde']} />
                     </button>
 
-                    <Link to="/impacto" className={styles['perfil-link']}>
-                        <b className={styles['perfil-foto']}>M</b>
+                    <Link to={logado ? (conta === 'cooperativa' ? '/ecoponto' : '/impacto') : '/login'} className={styles['perfil-link']}>
+                        <b className={styles['perfil-foto']}>{logado ? (conta === 'cooperativa' ? 'C' : 'U') : '↪'}</b>
                         <b className={styles['perfil-info']}>
-                            <strong>Mendes</strong>
-                            <small>
-                                Cooperativa
-                                <br />
-                                Ativa
-                            </small>
+                            <strong>{logado ? (conta === 'cooperativa' ? 'Cooperativa' : 'Usuário') : 'Entrar'}</strong>
+                            <small>{logado ? 'Conta ativa' : 'Acessar conta'}</small>
                         </b>
                     </Link>
 
