@@ -1,5 +1,17 @@
 # React + Vite
 
+## Conectar à API Ecoloop
+
+O cliente usa `https://ecoloop-api-cknn.onrender.com` por padrão. Para desenvolvimento:
+
+1. Copie `.env.example` para `.env`.
+2. Preencha `VITE_API_KEY` com a chave `API_KEY` configurada no backend.
+3. Execute `npm run dev`.
+
+Para outra instância, defina `VITE_API_BASE_URL`. O backend exige o cabeçalho `x-api-key` nas rotas `/api`; as listagens usam `GET /api/ecopontos?cidade=...` e `GET /api/categorias`.
+
+**Atenção:** variáveis `VITE_*` são incluídas no código enviado ao navegador e não são segredos. Não use uma chave privilegiada no frontend. Para produção, prefira um proxy/backend próprio ou ajuste o backend para permitir rotas públicas sem uma chave privada.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 ## API EcoLoop
