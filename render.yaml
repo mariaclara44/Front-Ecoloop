@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: front-ecooloop-secure
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: API_BASE_URL
+        value: https://ecoloop-api-cknn.onrender.com
+      - key: API_KEY
+        sync: false

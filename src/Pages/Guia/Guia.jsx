@@ -15,9 +15,6 @@ const DESTINOS = {
   rede: "/cadastro",
   auditoria: "/impacto",
 };
-// Número com DDI e DDD, só dígitos. Ex.: 5511999999999
-const WHATSAPP_NUMERO = "";
-
 const CATEGORIAS = [
   { id: "todos", label: "Todos os Materiais", icon: "apps" },
   { id: "plasticos", label: "Plásticos & Polímeros", icon: "view_in_ar" },
@@ -195,15 +192,6 @@ export function Guia() {
     return () => { ativo = false; };
   }, []);
 
-  const abrirChamado = () => {
-    if (!WHATSAPP_NUMERO) {
-      alert("Configure WHATSAPP_NUMERO no topo do Guia.jsx");
-      return;
-    }
-    const texto = encodeURIComponent("Olá! Não encontrei meu resíduo no guia de descarte da Ecoloop.");
-    window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${texto}`, "_blank", "noopener");
-  };
-
   const aoClicarCard = (m) => {
     if (m.acaoTipo === "faq") {
       document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" });
@@ -371,7 +359,6 @@ export function Guia() {
           <div className={styles['chamado']}>
             <Icon name="support_agent" />
             <div><strong>Não encontrou o seu resíduo no catálogo?</strong><span>Consulte os fiscais de triagem via canal direto no WhatsApp comunitário.</span></div>
-            <button className={styles['btn-primario']} onClick={abrirChamado}>Abrir Chamado de Dúvida</button>
           </div>
         </section>
       </main>
